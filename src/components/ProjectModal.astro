@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+import { UI_COPY } from '../data/portfolio';
+---
+
+<dialog
+  id="case-modal"
+  class="case-dialog"
+  closedby="any"
+  aria-labelledby="case-modal-title"
+>
+  <div class="modal-header glass-surface">
+    <div>
+      <h1 id="case-modal-title" class="modal-title"></h1>
+      <p id="case-modal-meta" class="modal-role tabular"></p>
+    </div>
+
+    <button
+      type="button"
+      id="case-modal-close"
+      class="icon-btn"
+      autofocus
+      data-aria-en={UI_COPY.nested.projects.modal.close.en}
+      data-aria-id={UI_COPY.nested.projects.modal.close.id}
+      aria-label={UI_COPY.nested.projects.modal.close.en}
+    >
+      <Icon name="close" size={18} />
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <div id="case-modal-media" class="modal-media"></div>
+
+    <div>
+      <div
+        class="modal-section-label"
+        data-en={UI_COPY.nested.projects.modal.contextLabel.en}
+        data-id={UI_COPY.nested.projects.modal.contextLabel.id}
+      >
+        {UI_COPY.nested.projects.modal.contextLabel.en}
+      </div>
+      <p id="case-modal-context" class="card-sub"></p>
+    </div>
+
+    <div>
+      <div
+        class="modal-section-label"
+        data-en={UI_COPY.nested.projects.modal.deliverablesLabel.en}
+        data-id={UI_COPY.nested.projects.modal.deliverablesLabel.id}
+      >
+        {UI_COPY.nested.projects.modal.deliverablesLabel.en}
+      </div>
+      <ul id="case-modal-deliverables" class="modal-list"></ul>
+    </div>
+
+    <div>
+      <div
+        class="modal-section-label"
+        data-en={UI_COPY.nested.projects.modal.stackLabel.en}
+        data-id={UI_COPY.nested.projects.modal.stackLabel.id}
+      >
+        {UI_COPY.nested.projects.modal.stackLabel.en}
+      </div>
+      <div id="case-modal-stack" class="chip-row"></div>
+    </div>
+
+    <div class="modal-actions">
+      <a
+        id="case-modal-link"
+        class="btn btn-primary"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        <span id="case-modal-link-label"></span>
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+
+      <button
+        type="button"
+        id="case-modal-close-secondary"
+        class="btn btn-secondary"
+        data-en={UI_COPY.nested.projects.modal.close.en}
+        data-id={UI_COPY.nested.projects.modal.close.id}
+      >
+        {UI_COPY.nested.projects.modal.close.en}
+      </button>
+    </div>
+  </div>
+</dialog>

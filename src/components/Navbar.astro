@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+import BrandLogo from './BrandLogo.astro';
+import { SITE_META, UI_COPY } from '../data/portfolio';
+---
+
+<a
+  class="skip-link"
+  href="#main"
+  data-en={UI_COPY.skipToContent.en}
+  data-id={UI_COPY.skipToContent.id}
+>
+  {UI_COPY.skipToContent.en}
+</a>
+
+<header class="site-header glass-surface">
+  <div class="container">
+    <div class="nav-top">
+      <a href="#top" class="brand-link" aria-label={SITE_META.name}>
+        <BrandLogo />
+      </a>
+
+      <div class="nav-controls">
+        <div
+          class="segmented lang-switch"
+          role="group"
+          data-aria-en={UI_COPY.nav.langGroupLabel.en}
+          data-aria-id={UI_COPY.nav.langGroupLabel.id}
+          aria-label={UI_COPY.nav.langGroupLabel.en}
+        >
+          <button type="button" class="segmented-btn" data-lang-btn="en" aria-pressed="true">
+            EN
+          </button>
+          <button type="button" class="segmented-btn" data-lang-btn="id" aria-pressed="false">
+            ID
+          </button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="icon-btn">
+          <span class="theme-icon-sun">
+            <Icon name="sun" size={18} />
+            <span
+              class="sr-only"
+              data-en={UI_COPY.nav.themeToLight.en}
+              data-id={UI_COPY.nav.themeToLight.id}
+            >
+              {UI_COPY.nav.themeToLight.en}
+            </span>
+          </span>
+          <span class="theme-icon-moon">
+            <Icon name="moon" size={18} />
+            <span
+              class="sr-only"
+              data-en={UI_COPY.nav.themeToDark.en}
+              data-id={UI_COPY.nav.themeToDark.id}
+            >
+              {UI_COPY.nav.themeToDark.en}
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

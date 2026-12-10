@@ -1,0 +1,30 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<span class="brand-lockup" translate="no">
+  <svg
+    class="brand-mark"
+    width={compact ? 24 : 28}
+    height={compact ? 24 : 28}
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+  >
+    <!-- Left structural prism -->
+    <path
+      d="M2 26V6H8.2L15.2 16.3V24.3L8.2 14V26H2Z"
+      fill="currentColor"
+    />
+    <!-- Right forward prism (negative-space apex forms A inside M) -->
+    <path
+      d="M30 26V6H23.8L16.8 16.3V24.3L23.8 14V26H30Z"
+      fill="var(--accent)"
+    />
+  </svg>
+  <span class="brand-wordmark">MAX</span>
+</span>

@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  src?: string;
+  altEn: string;
+  altId: string;
+  slotFile: string;
+  aspectLabel: string;
+  hintEn: string;
+  hintId: string;
+  priority?: boolean;
+}
+
+const {
+  src,
+  altEn,
+  altId,
+  slotFile,
+  aspectLabel,
+  hintEn,
+  hintId,
+  priority = false,
+} = Astro.props;
+---
+
+<div class="media-slot">
+  {
+    src ? (
+      <img
+        src={src}
+        alt={altEn}
+        data-alt-en={altEn}
+        data-alt-id={altId}
+        width="1280"
+        height="720"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+      />
+    ) : (
+      <div class="media-placeholder">
+        <div class="media-placeholder-box">
+          <Icon name="image" size={20} />
+          <span class="media-placeholder-tag tabular">
+            Media Slot ({aspectLabel})
+          </span>
+          <span class="media-placeholder-file" translate="no">
+            public/media/{slotFile}
+          </span>
+          <span class="media-placeholder-hint" data-en={hintEn} data-id={hintId}>
+            {hintEn}
+          </span>
+        </div>
+      </div>
+    )
+  }
+</div>

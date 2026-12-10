@@ -1,0 +1,158 @@
+---
+import {
+  ArrowUpRight,
+  Award,
+  BadgeCheck,
+  Briefcase,
+  ChevronDown,
+  CircleAlert,
+  Code2,
+  Cpu,
+  Database,
+  FolderGit2,
+  Globe,
+  GraduationCap,
+  Image,
+  Layers,
+  Mail,
+  MessageSquare,
+  Moon,
+  Phone,
+  Send,
+  Sun,
+  Trophy,
+  Users,
+  Workflow,
+  X,
+} from 'lucide-static';
+import { siGithub, siWhatsapp } from 'simple-icons';
+
+interface Props {
+  name:
+    | 'sun'
+    | 'moon'
+    | 'arrow-up-right'
+    | 'close'
+    | 'mail'
+    | 'github'
+    | 'linkedin'
+    | 'whatsapp'
+    | 'phone'
+    | 'chevron-down'
+    | 'image'
+    | 'briefcase'
+    | 'projects'
+    | 'education'
+    | 'award'
+    | 'certificate'
+    | 'code'
+    | 'cpu'
+    | 'database'
+    | 'users'
+    | 'workflow'
+    | 'layers'
+    | 'globe'
+    | 'trophy'
+    | 'message'
+    | 'send'
+    | 'alert';
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 16, class: className = '' } = Astro.props;
+
+const lucideMap: Record<string, string> = {
+  sun: Sun,
+  moon: Moon,
+  'arrow-up-right': ArrowUpRight,
+  close: X,
+  mail: Mail,
+  phone: Phone,
+  'chevron-down': ChevronDown,
+  image: Image,
+  briefcase: Briefcase,
+  projects: FolderGit2,
+  education: GraduationCap,
+  award: Award,
+  certificate: BadgeCheck,
+  code: Code2,
+  cpu: Cpu,
+  database: Database,
+  users: Users,
+  workflow: Workflow,
+  layers: Layers,
+  globe: Globe,
+  trophy: Trophy,
+  message: MessageSquare,
+  send: Send,
+  alert: CircleAlert,
+};
+
+function formatLucideSvg(raw: string, px: number, extraClass: string) {
+  return raw
+    .replace(/width="24"/, `width="${px}"`)
+    .replace(/height="24"/, `height="${px}"`)
+    .replace(/stroke-width="2"/, 'stroke-width="1.75"')
+    .replace(
+      /<svg /,
+      `<svg aria-hidden="true" class="ui-icon ${extraClass}" `
+    );
+}
+
+const rawLucide = lucideMap[name];
+const lucideHtml = rawLucide ? formatLucideSvg(rawLucide, size, className) : null;
+---
+
+{lucideHtml && <Fragment set:html={lucideHtml} />}
+
+{
+  name === 'github' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      class={`ui-icon ${className}`}
+    >
+      <path d={siGithub.path} />
+    </svg>
+  )
+}
+
+{
+  name === 'whatsapp' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      class={`ui-icon ${className}`}
+    >
+      <path d={siWhatsapp.path} />
+    </svg>
+  )
+}
+
+{
+  name === 'linkedin' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      class={`ui-icon ${className}`}
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  )
+}

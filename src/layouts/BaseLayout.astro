@@ -1,0 +1,57 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Maxwell Avinda Rumahorbo — Full-Stack Developer & Systems Analyst',
+  description = 'Portfolio showcase of Maxwell Avinda Rumahorbo: full-stack web engineering, REST APIs, IT strategy, and business process redesign.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="theme-color-meta" content="#f6f6f4" />
+    <script is:inline>
+      try {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var themeMeta = document.getElementById('theme-color-meta');
+        var storedScheme = localStorage.getItem('color-scheme');
+        if (meta && (storedScheme === 'light' || storedScheme === 'dark')) {
+          meta.content = storedScheme;
+        }
+        if (themeMeta) {
+          var isDark =
+            storedScheme === 'dark' ||
+            (storedScheme !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          themeMeta.content = isDark ? '#101113' : '#f6f6f4';
+        }
+        var storedLang = localStorage.getItem('lang');
+        if (storedLang === 'id' || storedLang === 'en') {
+          document.documentElement.lang = storedLang;
+        }
+      } catch (_err) {}
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

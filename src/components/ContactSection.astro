@@ -1,0 +1,281 @@
+---
+import Icon from './Icon.astro';
+import { SITE_META, UI_COPY } from '../data/portfolio';
+---
+
+<section class="contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="contact-box">
+    <div class="contact-header">
+      <h2
+        id="contact-heading"
+        class="contact-title"
+        data-en={UI_COPY.contact.heading.en}
+        data-id={UI_COPY.contact.heading.id}
+      >
+        {UI_COPY.contact.heading.en}
+      </h2>
+
+      <p
+        class="contact-sub"
+        data-en={UI_COPY.contact.subtitle.en}
+        data-id={UI_COPY.contact.subtitle.id}
+      >
+        {UI_COPY.contact.subtitle.en}
+      </p>
+    </div>
+
+    <form
+      id="contact-form"
+      class="contact-form"
+      aria-labelledby="contact-heading"
+      data-endpoint={SITE_META.contactEndpoint}
+      data-email={SITE_META.email}
+      data-wa={SITE_META.whatsappNumber}
+      novalidate
+    >
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="contact-name" class="form-label">
+            <span
+              data-en={UI_COPY.contact.fields.name.en}
+              data-id={UI_COPY.contact.fields.name.id}
+            >
+              {UI_COPY.contact.fields.name.en}
+            </span>
+            <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="contact-name"
+            name="name"
+            class="form-control"
+            required
+            autocomplete="name"
+            enterkeyhint="next"
+            data-error="contact-name-error"
+            data-ph-en={UI_COPY.contact.fields.namePlaceholder.en}
+            data-ph-id={UI_COPY.contact.fields.namePlaceholder.id}
+            placeholder={UI_COPY.contact.fields.namePlaceholder.en}
+          />
+          <div id="contact-name-error" class="form-error">
+            <Icon name="alert" size={14} />
+            <span
+              data-en={UI_COPY.contact.fields.nameError.en}
+              data-id={UI_COPY.contact.fields.nameError.id}
+            >
+              {UI_COPY.contact.fields.nameError.en}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-company" class="form-label">
+            <span
+              data-en={UI_COPY.contact.fields.company.en}
+              data-id={UI_COPY.contact.fields.company.id}
+            >
+              {UI_COPY.contact.fields.company.en}
+            </span>
+          </label>
+          <input
+            type="text"
+            id="contact-company"
+            name="company"
+            class="form-control"
+            autocomplete="organization"
+            enterkeyhint="next"
+            data-ph-en={UI_COPY.contact.fields.companyPlaceholder.en}
+            data-ph-id={UI_COPY.contact.fields.companyPlaceholder.id}
+            placeholder={UI_COPY.contact.fields.companyPlaceholder.en}
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email" class="form-label">
+            <span
+              data-en={UI_COPY.contact.fields.email.en}
+              data-id={UI_COPY.contact.fields.email.id}
+            >
+              {UI_COPY.contact.fields.email.en}
+            </span>
+            <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="email"
+            id="contact-email"
+            name="email"
+            class="form-control"
+            required
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            data-error="contact-email-error"
+            data-ph-en={UI_COPY.contact.fields.emailPlaceholder.en}
+            data-ph-id={UI_COPY.contact.fields.emailPlaceholder.id}
+            placeholder={UI_COPY.contact.fields.emailPlaceholder.en}
+          />
+          <div id="contact-email-error" class="form-error">
+            <Icon name="alert" size={14} />
+            <span
+              data-en={UI_COPY.contact.fields.emailError.en}
+              data-id={UI_COPY.contact.fields.emailError.id}
+            >
+              {UI_COPY.contact.fields.emailError.en}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-phone" class="form-label">
+            <span
+              data-en={UI_COPY.contact.fields.phone.en}
+              data-id={UI_COPY.contact.fields.phone.id}
+            >
+              {UI_COPY.contact.fields.phone.en}
+            </span>
+          </label>
+          <input
+            type="tel"
+            id="contact-phone"
+            name="phone"
+            class="form-control"
+            inputmode="tel"
+            autocomplete="tel"
+            enterkeyhint="next"
+            data-ph-en={UI_COPY.contact.fields.phonePlaceholder.en}
+            data-ph-id={UI_COPY.contact.fields.phonePlaceholder.id}
+            placeholder={UI_COPY.contact.fields.phonePlaceholder.en}
+          />
+        </div>
+
+        <div class="form-field form-field--full">
+          <label for="contact-message" class="form-label">
+            <span
+              data-en={UI_COPY.contact.fields.message.en}
+              data-id={UI_COPY.contact.fields.message.id}
+            >
+              {UI_COPY.contact.fields.message.en}
+            </span>
+            <span aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            class="form-control form-textarea"
+            rows="3"
+            required
+            enterkeyhint="send"
+            data-error="contact-message-error"
+            data-ph-en={UI_COPY.contact.fields.messagePlaceholder.en}
+            data-ph-id={UI_COPY.contact.fields.messagePlaceholder.id}
+            placeholder={UI_COPY.contact.fields.messagePlaceholder.en}
+          ></textarea>
+          <div id="contact-message-error" class="form-error">
+            <Icon name="alert" size={14} />
+            <span
+              data-en={UI_COPY.contact.fields.messageError.en}
+              data-id={UI_COPY.contact.fields.messageError.id}
+            >
+              {UI_COPY.contact.fields.messageError.en}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="contact-submit" class="btn btn-primary">
+          <span
+            id="contact-submit-label"
+            data-en={UI_COPY.contact.submit.en}
+            data-id={UI_COPY.contact.submit.id}
+          >
+            {UI_COPY.contact.submit.en}
+          </span>
+          <Icon name="send" size={15} />
+        </button>
+
+        <div
+          id="contact-status"
+          class="form-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <span id="contact-status-text"></span>
+          <a
+            id="contact-wa-fallback"
+            class="card-ext-link"
+            href={SITE_META.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <Icon name="whatsapp" size={14} />
+            <span
+              data-en={UI_COPY.contact.whatsappAlt.en}
+              data-id={UI_COPY.contact.whatsappAlt.id}
+            >
+              {UI_COPY.contact.whatsappAlt.en}
+            </span>
+          </a>
+        </div>
+      </div>
+    </form>
+
+    <div class="contact-divider contact-bottom">
+      <p
+        class="contact-meta tabular"
+        data-en={UI_COPY.contact.copyright.en}
+        data-id={UI_COPY.contact.copyright.id}
+      >
+        {UI_COPY.contact.copyright.en}
+      </p>
+
+      <div class="contact-icon-row">
+        <a
+          class="icon-btn"
+          href={`mailto:${SITE_META.email}`}
+          aria-label={`Email: ${SITE_META.email}`}
+          title={SITE_META.email}
+        >
+          <Icon name="mail" size={18} />
+        </a>
+
+        <a
+          class="icon-btn"
+          href={SITE_META.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`WhatsApp: ${SITE_META.phoneDisplay}`}
+          title={`WhatsApp (${SITE_META.phoneDisplay})`}
+        >
+          <Icon name="whatsapp" size={18} />
+        </a>
+
+        <a
+          class="icon-btn"
+          href={SITE_META.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+        >
+          <Icon name="linkedin" size={18} />
+        </a>
+
+        <a
+          class="icon-btn"
+          href={SITE_META.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          title="GitHub"
+        >
+          <Icon name="github" size={18} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
