@@ -337,29 +337,6 @@ const priorityProjectIds = new Set(
                 <p class="card-sub" style="margin-top: 0.25rem;">
                   {edu.location}
                 </p>
-
-                <details class="card-details" open={edu.id === 'edu-del'}>
-                  <summary>
-                    <span
-                      data-en={UI_COPY.nested.education.courseworkToggle.en}
-                      data-id={UI_COPY.nested.education.courseworkToggle.id}
-                    >
-                      {UI_COPY.nested.education.courseworkToggle.en}
-                    </span>
-                    <Icon name="chevron-down" size={16} class="details-chevron" />
-                  </summary>
-                  <div class="chip-row" style="margin-top: 0.375rem;">
-                    {edu.courses.en.map((course, idx) => (
-                      <span
-                        class="chip"
-                        data-en={course}
-                        data-id={edu.courses.id[idx]}
-                      >
-                        {course}
-                      </span>
-                    ))}
-                  </div>
-                </details>
               </div>
             </div>
           </article>

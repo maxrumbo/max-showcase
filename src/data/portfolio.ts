@@ -77,10 +77,6 @@ export interface EducationEntry {
   period: string;
   location: string;
   highlight: LocalizedText;
-  courses: {
-    en: string[];
-    id: string[];
-  };
 }
 
 export interface LeadershipEntry {
@@ -208,9 +204,6 @@ export const UI_COPY = {
     work: {
       detailsToggle: { en: 'Highlights', id: 'Rincian' },
     },
-    education: {
-      courseworkToggle: { en: 'Relevant coursework', id: 'Mata kuliah relevan' },
-    },
     leadership: {
       detailsToggle: { en: 'Note', id: 'Catatan' },
     },
@@ -299,13 +292,13 @@ export const DISCIPLINE_GROUPS: DisciplineGroup[] = [
       'TypeScript',
       'Go Fiber',
       'FastAPI',
-      'Laravel 13',
+      'Laravel',
       'Node.js',
       'Express',
       'Capacitor',
       'Python',
       'PostgreSQL',
-      'MySQL 8.0',
+      'MySQL',
       'MongoDB',
       'Redis',
       'RabbitMQ',
@@ -324,7 +317,7 @@ export const DISCIPLINE_GROUPS: DisciplineGroup[] = [
       'Postman',
       'Swagger',
       'Sprint Planning',
-      'BPMN 2.0',
+      'BPMN',
       'Requirements Analysis',
       'Root Cause & Pareto',
       'Value-Added Analysis',
@@ -1447,22 +1440,6 @@ export const EDUCATIONS: EducationEntry[] = [
       en: 'GPA 3.49 / 4.00',
       id: 'IPK 3,49 / 4,00',
     },
-    courses: {
-      en: [
-        'Business Process Management',
-        'Information Systems Project Management',
-        'Fundamentals of Information Systems',
-        'Leadership & IS Management',
-        'Algorithms & Data Structures',
-      ],
-      id: [
-        'Manajemen Proses Bisnis',
-        'Manajemen Proyek Sistem Informasi',
-        'Dasar Sistem Informasi',
-        'Kepemimpinan & Manajemen SI',
-        'Struktur Data & Algoritma',
-      ],
-    },
   },
   {
     id: 'edu-sma',
@@ -1476,10 +1453,6 @@ export const EDUCATIONS: EducationEntry[] = [
     highlight: {
       en: 'Science Track',
       id: 'Jurusan IPA',
-    },
-    courses: {
-      en: ['Mathematics & Natural Sciences'],
-      id: ['Matematika & Ilmu Pengetahuan Alam'],
     },
   },
 ];
