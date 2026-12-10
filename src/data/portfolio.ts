@@ -106,6 +106,7 @@ export interface CertificationEntry {
   title: string;
   issuer: string;
   year: string;
+  credentialId?: string;
   focus: LocalizedText;
   media: MediaConfig;
 }
@@ -1701,6 +1702,87 @@ export const CERTIFICATIONS: CertificationEntry[] = [
       hint: {
         en: 'Upload Big Data Level 2 certificate',
         id: 'Upload sertifikat Big Data Level 2',
+      },
+    },
+  },
+  {
+    id: 'cert-google-arcade',
+    title: 'Arcade - GEAR',
+    issuer: 'Google',
+    year: 'Jul 2026',
+    focus: { en: 'Google Cloud Arcade', id: 'Google Cloud Arcade' },
+    media: {
+      src: undefined,
+      slotFile: 'cert-google-arcade.webp',
+      aspectLabel: '4:3',
+      alt: {
+        en: 'Google Arcade - GEAR credential',
+        id: 'Kredensial Google Arcade - GEAR',
+      },
+      hint: {
+        en: 'Upload Google Arcade - GEAR badge or certificate',
+        id: 'Upload lencana atau sertifikat Google Arcade - GEAR',
+      },
+    },
+  },
+  {
+    id: 'cert-cisco-cyber',
+    title: 'Junior Cybersecurity Analyst Career Path',
+    issuer: 'Cisco Networking Academy',
+    year: 'Jul 2026',
+    focus: { en: 'Cybersecurity & Networks', id: 'Keamanan Siber & Jaringan' },
+    media: {
+      src: undefined,
+      slotFile: 'cert-cisco-cyber.webp',
+      aspectLabel: '4:3',
+      alt: {
+        en: 'Cisco Junior Cybersecurity Analyst Career Path certificate',
+        id: 'Sertifikat Junior Cybersecurity Analyst Career Path Cisco',
+      },
+      hint: {
+        en: 'Upload Cisco Cybersecurity Career Path certificate',
+        id: 'Upload sertifikat Cisco Cybersecurity Career Path',
+      },
+    },
+  },
+  {
+    id: 'cert-microsoft-markdown',
+    title: 'Communicate effectively on GitHub using Markdown',
+    issuer: 'Microsoft Learning',
+    year: 'Mar 2026',
+    focus: { en: 'Git & Documentation', id: 'Git & Dokumentasi' },
+    media: {
+      src: undefined,
+      slotFile: 'cert-microsoft-markdown.webp',
+      aspectLabel: '4:3',
+      alt: {
+        en: 'Microsoft Learning Communicate effectively on GitHub using Markdown certificate',
+        id: 'Sertifikat Communicate effectively on GitHub using Markdown Microsoft Learning',
+      },
+      hint: {
+        en: 'Upload Microsoft Learning GitHub Markdown badge/certificate',
+        id: 'Upload sertifikat GitHub Markdown Microsoft Learning',
+      },
+    },
+  },
+  {
+    id: 'cert-ibm-genai',
+    title: 'Getting Started with Generative AI',
+    issuer: 'IBM',
+    year: 'Jan 2026',
+    credentialId: '7a7e63af-3e86-401f-bb6c-ebe1ebd13d49',
+    focus: { en: 'Generative AI', id: 'AI Generatif' },
+    media: {
+      src: undefined,
+      slotFile: 'cert-ibm-genai.webp',
+      aspectLabel: '4:3',
+      alt: {
+        en: 'IBM Getting Started with Generative AI certificate',
+        id: 'Sertifikat IBM Getting Started with Generative AI',
+      },
+      hint: {
+        en: 'Upload IBM Getting Started with Generative AI certificate',
+        id: 'Upload sertifikat IBM Getting Started with Generative AI',
       },
     },
   },

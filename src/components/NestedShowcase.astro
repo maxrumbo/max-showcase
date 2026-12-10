@@ -543,6 +543,11 @@ const priorityProjectIds = new Set(
 
                 <h2 class="card-title">{cert.title}</h2>
                 <p class="card-org">{cert.issuer}</p>
+                {cert.credentialId && (
+                  <p class="card-sub tabular" style="margin-top: 0.25rem; font-size: 0.78125rem;">
+                    ID: {cert.credentialId}
+                  </p>
+                )}
               </div>
             </div>
           </article>
