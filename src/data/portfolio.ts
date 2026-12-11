@@ -1,8 +1,7 @@
 export type Lang = 'en' | 'id';
 export type NestedTabId =
-  | 'projects'
   | 'work'
-  | 'education'
+  | 'projects'
   | 'leadership'
   | 'awards'
   | 'certifications';
@@ -107,6 +106,7 @@ export interface CertificationEntry {
   issuer: string;
   year: string;
   credentialId?: string;
+  credentialUrl?: string;
   focus: LocalizedText;
   media: MediaConfig;
 }
@@ -125,8 +125,8 @@ export const SITE_META = {
 };
 
 export const HERO_PORTRAIT: MediaConfig = {
-  src: undefined,
-  slotFile: 'portrait.webp',
+  src: '/media/portrait.jpg',
+  slotFile: 'portrait.jpg',
   aspectLabel: '1:1',
   alt: {
     en: 'Portrait of Maxwell Avinda Rumahorbo',
@@ -154,16 +154,12 @@ export const UI_COPY = {
       id: 'Software Engineer & Project Lead',
     },
     summary: {
-      en: 'Information Systems undergraduate at Institut Teknologi Del (GPA 3.49). I build full-stack web and API products while leading cross-functional teams—combining clean architecture with structured requirement and process analysis.',
-      id: 'Mahasiswa Sistem Informasi di Institut Teknologi Del (IPK 3,49). Berpengalaman membangun aplikasi web full-stack dan REST API sambil memimpin tim lintas fungsi dengan pendekatan analisis kebutuhan dan alur sistem yang terstruktur.',
+      en: 'Information Systems undergraduate at Institut Teknologi Del. I build full-stack web and API products while leading cross-functional teams—combining clean architecture with structured requirement and process analysis.',
+      id: 'Mahasiswa Sistem Informasi di Institut Teknologi Del. Berpengalaman membangun aplikasi web full-stack dan REST API sambil memimpin tim lintas fungsi dengan pendekatan analisis kebutuhan dan alur sistem yang terstruktur.',
     },
     locationLine: {
       en: 'Pematangsiantar, North Sumatra, Indonesia',
       id: 'Pematangsiantar, Sumatera Utara, Indonesia',
-    },
-    stackTitle: {
-      en: 'Skills',
-      id: 'Skills',
     },
     letsTalk: {
       en: 'Let’s talk',
@@ -284,7 +280,7 @@ export const UI_COPY = {
 export const DISCIPLINE_GROUPS: DisciplineGroup[] = [
   {
     id: 'engineering',
-    tabLabel: { en: 'Engineering', id: 'Engineering' },
+    tabLabel: { en: 'Engineering Skills', id: 'Engineering Skills' },
     roleTag: { en: 'Languages, Frameworks & Data', id: 'Bahasa, Framework & Database' },
     chips: [
       'Astro',
@@ -317,29 +313,57 @@ export const DISCIPLINE_GROUPS: DisciplineGroup[] = [
       'Notion',
       'Postman',
       'Swagger',
-      'Sprint Planning',
       'BPMN',
-      'Requirements Analysis',
-      'Root Cause & Pareto',
-      'Value-Added Analysis',
-      'Queuing Sim',
-      'Business Case',
-      'Project Charter',
-      'WBS & Milestones',
-      'Stakeholder Analysis',
-      'Gap & Risk Analysis',
-      'COBIT 2019',
-      'NIST AI RMF',
+      'Requirements',
+      'Sprint & WBS',
+      'Pareto & Queuing',
+      'COBIT & NIST',
     ],
   },
 ];
 
 export const EXPERIENCES: ExperienceEntry[] = [
   {
+    id: 'work-asdos-ads',
+    title: {
+      en: 'Student Academic Assistant — Algorithms & Data Structures',
+      id: 'Asisten Akademik — Struktur Data & Algoritma',
+    },
+    organization: 'Institut Teknologi Del',
+    period: 'Sep 2026 – Present',
+    location: 'Laguboti',
+    tags: ['C', 'Data Structures', 'GitHub Actions'],
+    media: {
+      src: undefined,
+      slotFile: 'work-asdos-ads.webp',
+      aspectLabel: '4:3',
+      alt: {
+        en: 'Algorithms and Data Structures practicum mentoring at IT Del',
+        id: 'Praktikum Struktur Data dan Algoritma di IT Del',
+      },
+      hint: {
+        en: 'Lab session or Certificate of Appreciation (optional)',
+        id: 'Foto sesi praktikum atau sertifikat asdos (opsional)',
+      },
+    },
+    bullets: {
+      en: [
+        'Mentored students in linear (Linked Lists, Stacks, Queues) and non-linear data structures (Trees, Graphs, Heaps) using C.',
+        'Guided algorithmic problem-solving covering Sorting, Divide & Conquer, Graph Traversal (MST), and Dynamic Programming.',
+        'Resolved GitHub Actions YAML configuration issues affecting lecturer-authored automated grading tests.',
+      ],
+      id: [
+        'Membimbing mahasiswa dalam struktur data linear (Linked List, Stack, Queue) dan non-linear (Tree, Graph, Heap) memakai bahasa C.',
+        'Mengajar teknik pemecahan masalah algoritmik: Sorting, Divide & Conquer, Graph Traversal (MST), dan Dynamic Programming.',
+        'Memperbaiki konfigurasi YAML GitHub Actions pada repositori pengujian otomatis milik dosen.',
+      ],
+    },
+  },
+  {
     id: 'work-diskominfo',
     title: {
-      en: 'Full-Stack Developer Intern & Project Manager',
-      id: 'Magang Full-Stack Developer & Project Manager',
+      en: 'Full-Stack Developer Intern',
+      id: 'Magang Full-Stack Developer',
     },
     organization: 'Diskominfo Kota Pematangsiantar',
     period: 'Jun – Aug 2026',
@@ -348,7 +372,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     media: {
       src: undefined,
       slotFile: 'work-diskominfo.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'Internship documentation at Diskominfo Kota Pematangsiantar',
         id: 'Dokumentasi magang di Diskominfo Kota Pematangsiantar',
@@ -360,54 +384,82 @@ export const EXPERIENCES: ExperienceEntry[] = [
     },
     bullets: {
       en: [
+        'Served as Project Manager leading a 10-student cross-campus team across UI/UX, database docs, and sprints.',
         'Migrated 11 public sections and 13 admin modules from CodeIgniter 3 to Laravel 13 & MySQL 8.0.',
         'Integrated Cloudflare Turnstile, Google Maps, SMTP subscriber mail, and Docker.',
-        'Led a 10-student cross-campus team across UI/UX, database docs, and sprints.',
       ],
       id: [
+        'Berperan sebagai Project Manager yang memimpin tim 10 mahasiswa lintas kampus (UI/UX, database, dan sprint dev).',
         'Migrasi 11 bagian publik & 13 modul admin dari CodeIgniter 3 ke Laravel 13 & MySQL 8.0.',
         'Integrasi Cloudflare Turnstile, Google Maps, SMTP mailer, dan container Docker.',
-        'Memimpin tim 10 mahasiswa lintas kampus (UI/UX, database, dan sprint dev).',
       ],
-    },
-    link: {
-      url: 'https://diskominfo.pematangsiantar.go.id',
-      label: { en: 'Live portal', id: 'Portal resmi' },
     },
   },
   {
-    id: 'work-asdos',
+    id: 'work-asdos-prosedural',
     title: {
-      en: 'Student Academic Assistant (3 Courses)',
-      id: 'Asisten Akademik Mahasiswa (3 Mata Kuliah)',
+      en: 'Student Academic Assistant — Procedural Programming',
+      id: 'Asisten Akademik — Pemrograman Prosedural',
     },
     organization: 'Institut Teknologi Del',
-    period: 'Aug 2025 – Present',
+    period: 'Jan – May 2026',
     location: 'Laguboti',
-    tags: ['C / C#', 'GitHub Actions', 'Git'],
+    tags: ['C', 'C#', 'Git', 'GitHub Actions'],
     media: {
       src: undefined,
-      slotFile: 'work-asdos.webp',
-      aspectLabel: '16:9',
+      slotFile: 'work-asdos-prosedural.webp',
+      aspectLabel: '4:3',
       alt: {
-        en: 'Lab teaching session at Institut Teknologi Del',
-        id: 'Dokumentasi kelas praktikum di Institut Teknologi Del',
+        en: 'Procedural Programming lab sessions at IT Del',
+        id: 'Praktikum Pemrograman Prosedural di IT Del',
       },
       hint: {
-        en: 'Lab mentoring photo (optional)',
-        id: 'Foto kelas praktikum (opsional)',
+        en: 'Tutorial photo or appreciation certificate (optional)',
+        id: 'Foto kelas tutorial atau sertifikat asdos (opsional)',
       },
     },
     bullets: {
       en: [
-        'Taught Visual Programming, Procedural Programming (60 students), and Algorithms & Data Structures.',
-        'Covered Flowgorithm logic, C data structures (trees, graphs, heaps, DP), and C#/Java labs.',
-        'Fixed GitHub Actions YAML configs for lecturer-authored automated grading.',
+        'Facilitated hands-on practicum sessions and debugging on procedural logic and problem-solving using C# and Git.',
+        'Delivered C programming tutorials to 60 students and built structured exercise repositories with GitHub Actions.',
       ],
       id: [
-        'Mengampu Pemrograman Visual, Pemrograman Prosedural (60 mahasiswa), dan Struktur Data & Algoritma.',
-        'Membimbing logika Flowgorithm, struktur data C (tree, graph, heap, DP), serta lab C#/Java.',
-        'Memperbaiki konfigurasi YAML GitHub Actions untuk sistem pengujian otomatis tugas.',
+        'Memandu sesi praktikum dan debugging logika pemrograman prosedural menggunakan C# serta ekosistem Git.',
+        'Membawakan kelas tutorial pemrograman C untuk 60 mahasiswa lengkap dengan repositori latihan di GitHub Actions.',
+      ],
+    },
+  },
+  {
+    id: 'work-asdos-visual',
+    title: {
+      en: 'Student Academic Assistant — Visual Programming',
+      id: 'Asisten Akademik — Pemrograman Visual',
+    },
+    organization: 'Institut Teknologi Del',
+    period: 'Aug – Dec 2025',
+    location: 'Laguboti',
+    tags: ['Flowgorithm', 'Java', 'Git', 'SDLC'],
+    media: {
+      src: undefined,
+      slotFile: 'work-asdos-visual.webp',
+      aspectLabel: '4:3',
+      alt: {
+        en: 'Visual Programming certificate and lab mentoring at IT Del',
+        id: 'Sertifikat apresiasi dan praktikum Pemrograman Visual di IT Del',
+      },
+      hint: {
+        en: 'Certificate of Appreciation or lab photo (optional)',
+        id: 'Sertifikat apresiasi asdos atau foto praktikum (opsional)',
+      },
+    },
+    bullets: {
+      en: [
+        'Mentored first-year students in foundational programming logic using Flowgorithm before syntax transition.',
+        'Guided Java laboratory exercises alongside Git workflows and core SDLC discipline (awarded Certificate of Appreciation).',
+      ],
+      id: [
+        'Membimbing mahasiswa memahami logika dasar pemrograman melalui Flowgorithm sebelum penulisan kode.',
+        'Mendampingi praktikum Java, alur Git, serta dasar SDLC (meraih Certificate of Appreciation).',
       ],
     },
   },
@@ -422,7 +474,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'maya-software.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'M.A.Y.A. multi-device dashboard and Android app preview',
         id: 'Screenshot dashboard dan aplikasi Android M.A.Y.A.',
@@ -471,7 +523,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'pardalani.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'PARDALANI hub dashboard and courier mobile app screenshot',
         id: 'Screenshot dashboard hub dan app kurir PARDALANI',
@@ -520,7 +572,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'quadrals-software.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'QuadraLS POS Sandbox UI and Swagger API docs screenshot',
         id: 'Screenshot UI POS Sandbox dan Swagger /docs QuadraLS',
@@ -569,7 +621,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'strayline-software.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'Strayline 5-page risk screening web dashboard screenshot',
         id: 'Screenshot antarmuka dashboard web risk screening Strayline',
@@ -618,7 +670,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'diskominfo.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'Diskominfo Kota Pematangsiantar web portal screenshot',
         id: 'Screenshot portal web Diskominfo Kota Pematangsiantar',
@@ -671,7 +723,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'sawit.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'SAWIT personal finance web application screenshot',
         id: 'Screenshot aplikasi keuangan SAWIT',
@@ -724,7 +776,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'openjob.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'OpenJob Swagger API docs or Postman checks screenshot',
         id: 'Dokumentasi Swagger atau laporan uji Postman OpenJob',
@@ -773,7 +825,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'nalarpublik.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'NalarPublik interactive budget gap map and Next.js dashboard screenshot',
         id: 'Screenshot peta kesenjangan anggaran dan dashboard Next.js NalarPublik',
@@ -828,7 +880,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'strayline-ai.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'Strayline Isolation Forest score gauge and What-If explanation screen',
         id: 'Gauge skor Isolation Forest dan faktor penyebab Strayline',
@@ -877,7 +929,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'quadrals-ai.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'QuadraLS recommendation model comparison chart',
         id: 'Grafik perbandingan performa model rekomendasi QuadraLS',
@@ -926,7 +978,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'sawit-ai.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'SAWIT IndoBERT NLP expense categorization flow',
         id: 'Alur klasifikasi pengeluaran AI IndoBERT + MLP di SAWIT',
@@ -979,7 +1031,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'maya-ai.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'M.A.Y.A. Gemini 2.5 Flash AI chat and memory context diagram',
         id: 'Alur AI Gemini 2.5 Flash dan memori adaptif M.A.Y.A.',
@@ -1030,7 +1082,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'strayline-data.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'Strayline transaction EDA correlation matrix and feature distribution',
         id: 'Matriks korelasi EDA dan distribusi fitur transaksi Strayline',
@@ -1079,7 +1131,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'quadrals-data.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'QuadraLS user-item rating heatmap and 5-fold benchmark chart',
         id: 'Heatmap rating user-item dan grafik benchmark 5-fold QuadraLS',
@@ -1128,7 +1180,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'campus-bpr-data.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'Campus Academic BPR Pareto chart and queuing simulation metrics',
         id: 'Grafik Pareto dan simulasi antrean Analisis Proses Akademik',
@@ -1179,7 +1231,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'bsn-blueprint.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'Bank Surya Nusantara 6-layer composable architecture diagram',
         id: 'Diagram arsitektur composable 6-lapis Bank Surya Nusantara',
@@ -1228,7 +1280,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'campus-bpr-bpmn.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'BPMN 2.0 As-Is and To-Be academic workflow diagram',
         id: 'Diagram BPMN 2.0 As-Is dan To-Be proses akademik kampus',
@@ -1277,7 +1329,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'baa-automation.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'BAA Academic Administration automated BPMN 2.0 and DB rule mapping',
         id: 'Diagram BPMN 2.0 otomasi surat BAA dan pemetaan basis data',
@@ -1326,7 +1378,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'diskominfo-systems.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'Diskominfo GitHub Project sprints and database documentation',
         id: 'Pengelolaan sprint GitHub Project dan dokumentasi DB Diskominfo',
@@ -1379,7 +1431,7 @@ export const PROJECTS: ProjectItem[] = [
     media: {
       src: undefined,
       slotFile: 'sawit-systems.webp',
-      aspectLabel: '16:9',
+      aspectLabel: '4:3',
       alt: {
         en: 'SAWIT capstone GitHub Project management and sprint planning',
         id: 'Manajemen proyek capstone SAWIT dengan GitHub Project',
@@ -1515,6 +1567,34 @@ export const LEADERSHIP_ITEMS: LeadershipEntry[] = [
       id: 'Terpilih melalui seleksi formal untuk mengawasi perencanaan operasional dan mengoordinasikan tim lintas fungsi pada acara besar institusi Yayasan Del.',
     },
   },
+  {
+    id: 'lead-mentorship',
+    title: {
+      en: 'Freshmen Mentorship Committee (Health, Safety, & Logistics)',
+      id: 'Panitia Pendamping Mahasiswa Baru (K3 & Logistik)',
+    },
+    organization: 'Himpunan Mahasiswa Sistem Informasi IT Del',
+    period: 'Nov 2025 – Jan 2026',
+    roleScope: { en: 'Peer Mentorship', id: 'Pendampingan & Logistik' },
+    tags: ['Peer Mentorship', 'Health & Safety', 'Logistics Ops'],
+    media: {
+      src: undefined,
+      slotFile: 'lead-mentorship.webp',
+      aspectLabel: '4:3',
+      alt: {
+        en: 'HIMSI IT Del Freshmen Mentorship Committee documentation',
+        id: 'Dokumentasi Panitia Pendamping Mahasiswa Baru HIMSI IT Del',
+      },
+      hint: {
+        en: 'Mentorship or logistics committee photo (optional)',
+        id: 'Foto kegiatan pendampingan atau panitia (opsional)',
+      },
+    },
+    detail: {
+      en: 'Acted as a peer mentor for the Information Systems freshmen orientation program, ensuring participant health and safety while managing technical logistics infrastructure for character development activities.',
+      id: 'Berperan sebagai mentor pendamping program orientasi mahasiswa baru Sistem Informasi serta anggota divisi Health, Safety, and Logistics dalam menjaga keamanan peserta dan infrastruktur teknis kegiatan pembinaan karakter.',
+    },
+  },
 ];
 
 export const AWARD_ITEMS: AwardEntry[] = [
@@ -1630,10 +1710,12 @@ export const CERTIFICATIONS: CertificationEntry[] = [
     title: 'AWS AI Academy 2026',
     issuer: 'Dicoding & AWS',
     year: '2026',
+    credentialId: 'AWS2026/L1-AI-0160',
+    credentialUrl: 'https://drive.google.com/file/d/1_4Rde3TGCM8AkqeWmmQrKETShiNZjvlw/view',
     focus: { en: 'Cloud & AI', id: 'Cloud & AI' },
     media: {
-      src: undefined,
-      slotFile: 'cert-aws.webp',
+      src: '/media/cert-aws.png',
+      slotFile: 'cert-aws.png',
       aspectLabel: '4:3',
       alt: {
         en: 'AWS AI Academy 2026 Certificate',
@@ -1650,6 +1732,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
     title: 'Badan Ekraf Digital Talent 2026',
     issuer: 'Dicoding & Kemenekraf RI',
     year: '2026',
+    credentialUrl: 'https://srikandi.arsip.go.id/result-scan/tU7szXI35CHJZbxgUf4ERQ',
     focus: { en: 'Digital Talent', id: 'Talenta Digital' },
     media: {
       src: undefined,
@@ -1670,6 +1753,8 @@ export const CERTIFICATIONS: CertificationEntry[] = [
     title: 'Microsoft Elevate Training Center',
     issuer: 'Dicoding & Microsoft Elevate',
     year: '2026',
+    credentialId: 'PREJYOLKO2',
+    credentialUrl: 'https://www.dicoding.com/elevate/certificates/PREJYOLKO2',
     focus: { en: 'Enterprise Tech', id: 'Teknologi Enterprise' },
     media: {
       src: undefined,
@@ -1688,12 +1773,13 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   {
     id: 'cert-bigdata',
     title: 'Big Data Foundations — Level 2',
-    issuer: 'Certification Program',
+    issuer: 'IBM Skills Network',
     year: '2025–2026',
+    credentialUrl: 'https://www.credly.com/badges/449df32a-d2d5-406c-91c3-d94c204d4466',
     focus: { en: 'Data Foundations', id: 'Dasar Big Data' },
     media: {
-      src: undefined,
-      slotFile: 'cert-bigdata.webp',
+      src: '/media/cert-bigdata.png',
+      slotFile: 'cert-bigdata.png',
       aspectLabel: '4:3',
       alt: {
         en: 'Big Data Foundations Level 2 Certificate',
@@ -1710,10 +1796,11 @@ export const CERTIFICATIONS: CertificationEntry[] = [
     title: 'Arcade - GEAR',
     issuer: 'Google',
     year: 'Jul 2026',
+    credentialUrl: 'https://developers.google.com/profile/badges/community/gear/arcade',
     focus: { en: 'Google Cloud Arcade', id: 'Google Cloud Arcade' },
     media: {
-      src: undefined,
-      slotFile: 'cert-google-arcade.webp',
+      src: '/media/cert-google-arcade.svg',
+      slotFile: 'cert-google-arcade.svg',
       aspectLabel: '4:3',
       alt: {
         en: 'Google Arcade - GEAR credential',
@@ -1730,10 +1817,11 @@ export const CERTIFICATIONS: CertificationEntry[] = [
     title: 'Junior Cybersecurity Analyst Career Path',
     issuer: 'Cisco Networking Academy',
     year: 'Jul 2026',
+    credentialUrl: 'https://www.credly.com/badges/e24cb094-2e5c-45f6-8360-d9827d5ded52/public_url',
     focus: { en: 'Cybersecurity & Networks', id: 'Keamanan Siber & Jaringan' },
     media: {
-      src: undefined,
-      slotFile: 'cert-cisco-cyber.webp',
+      src: '/media/cert-cisco-cyber.png',
+      slotFile: 'cert-cisco-cyber.png',
       aspectLabel: '4:3',
       alt: {
         en: 'Cisco Junior Cybersecurity Analyst Career Path certificate',
@@ -1750,10 +1838,11 @@ export const CERTIFICATIONS: CertificationEntry[] = [
     title: 'Communicate effectively on GitHub using Markdown',
     issuer: 'Microsoft Learning',
     year: 'Mar 2026',
+    credentialUrl: 'https://learn.microsoft.com/en-us/users/maxwellavindarumahorbo-9483/achievements/37llyn6h',
     focus: { en: 'Git & Documentation', id: 'Git & Dokumentasi' },
     media: {
-      src: undefined,
-      slotFile: 'cert-microsoft-markdown.webp',
+      src: '/media/cert-microsoft-markdown.png',
+      slotFile: 'cert-microsoft-markdown.png',
       aspectLabel: '4:3',
       alt: {
         en: 'Microsoft Learning Communicate effectively on GitHub using Markdown certificate',
@@ -1771,10 +1860,11 @@ export const CERTIFICATIONS: CertificationEntry[] = [
     issuer: 'IBM',
     year: 'Jan 2026',
     credentialId: '7a7e63af-3e86-401f-bb6c-ebe1ebd13d49',
+    credentialUrl: 'https://www.credly.com/go/bQXqhK0m',
     focus: { en: 'Generative AI', id: 'AI Generatif' },
     media: {
-      src: undefined,
-      slotFile: 'cert-ibm-genai.webp',
+      src: '/media/cert-ibm-genai.png',
+      slotFile: 'cert-ibm-genai.png',
       aspectLabel: '4:3',
       alt: {
         en: 'IBM Getting Started with Generative AI certificate',

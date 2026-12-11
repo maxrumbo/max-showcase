@@ -5,59 +5,58 @@ import TechIcon from './TechIcon.astro';
 import {
   AWARD_ITEMS,
   CERTIFICATIONS,
-  EDUCATIONS,
   EXPERIENCES,
   LEADERSHIP_ITEMS,
   PROJECTS,
   UI_COPY,
 } from '../data/portfolio';
 
-const uniqueProjectCount = new Set(PROJECTS.map((p) => p.projectKey)).size;
-
 const mainTabs = [
-  { id: 'projects', icon: 'projects', count: uniqueProjectCount, label: UI_COPY.nested.tabs.projects },
-  { id: 'work', icon: 'briefcase', count: EXPERIENCES.length, label: UI_COPY.nested.tabs.work },
-  { id: 'education', icon: 'education', count: EDUCATIONS.length, label: UI_COPY.nested.tabs.education },
-  { id: 'leadership', icon: 'users', count: LEADERSHIP_ITEMS.length, label: UI_COPY.nested.tabs.leadership },
-  { id: 'awards', icon: 'trophy', count: AWARD_ITEMS.length, label: UI_COPY.nested.tabs.awards },
-  { id: 'certifications', icon: 'certificate', count: CERTIFICATIONS.length, label: UI_COPY.nested.tabs.certifications },
+  { id: 'work', icon: 'briefcase', label: UI_COPY.nested.tabs.work },
+  { id: 'projects', icon: 'projects', label: UI_COPY.nested.tabs.projects },
+  { id: 'leadership', icon: 'users', label: UI_COPY.nested.tabs.leadership },
+  { id: 'awards', icon: 'trophy', label: UI_COPY.nested.tabs.awards },
+  { id: 'certifications', icon: 'certificate', label: UI_COPY.nested.tabs.certifications },
 ] as const;
 
 const projectFilters = [
   {
     id: 'software',
     icon: 'code',
-    count: PROJECTS.filter((p) => p.category === 'software').length,
     label: UI_COPY.nested.projects.filters.software,
   },
   {
     id: 'ai-ml',
     icon: 'cpu',
-    count: PROJECTS.filter((p) => p.category === 'ai-ml').length,
     label: UI_COPY.nested.projects.filters.aiMl,
   },
   {
     id: 'data',
     icon: 'database',
-    count: PROJECTS.filter((p) => p.category === 'data').length,
     label: UI_COPY.nested.projects.filters.data,
   },
   {
     id: 'systems',
     icon: 'layers',
-    count: PROJECTS.filter((p) => p.category === 'systems').length,
     label: UI_COPY.nested.projects.filters.systems,
   },
 ] as const;
 
+const PAGE_SIZE = 6;
+const CERTIFICATIONS_PAGE_SIZE = 9;
+
+const initialSoftwareProjects = PROJECTS.filter((p) => p.category === 'software');
+
 const priorityProjectIds = new Set(
-  PROJECTS.filter((p) => p.category === 'software')
-    .slice(0, 2)
-    .map((p) => p.id)
+  initialSoftwareProjects.slice(0, 2).map((p) => p.id)
+);
+
+const initialVisibleProjectIds = new Set(
+  initialSoftwareProjects.slice(0, PAGE_SIZE).map((p) => p.id)
 );
 ---
 
-<section class="nested-hub" aria-label="Portfolio and CV archive">
+<section id="showcase-hub" class="nested-hub" aria-label="Portfolio and CV archive">
   <div class="nested-bar">
     <div
       class="segmented segmented--glass segmented--touch"
@@ -68,20 +67,19 @@ const priorityProjectIds = new Set(
       aria-label={UI_COPY.nested.tablistAria.en}
     >
       {
-        mainTabs.map((tab, idx) => (
+        mainTabs.map((tab) => (
           <button
             type="button"
             id={`main-tab-${tab.id}`}
             class="segmented-btn"
             role="tab"
-            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-selected={tab.id === 'projects' ? 'true' : 'false'}
             data-main-tab={tab.id}
           >
             <Icon name={tab.icon} size={15} />
             <span data-en={tab.label.en} data-id={tab.label.id}>
               {tab.label.en}
             </span>
-            <span class="tab-count tabular">{tab.count}</span>
           </button>
         ))
       }
@@ -114,7 +112,6 @@ const priorityProjectIds = new Set(
               <span data-en={filter.label.en} data-id={filter.label.id}>
                 {filter.label.en}
               </span>
-              <span class="tab-count tabular">{filter.count}</span>
             </button>
           ))
         }
@@ -127,7 +124,7 @@ const priorityProjectIds = new Set(
           <article
             class="module-card work-card"
             data-work-category={project.category}
-            hidden={project.category !== 'software'}
+            hidden={!initialVisibleProjectIds.has(project.id)}
           >
             <div class="module-card-media">
               <MediaSlot
@@ -146,13 +143,6 @@ const priorityProjectIds = new Set(
               <div>
                 <div class="card-top-row">
                   <span class="card-period tabular">{project.period}</span>
-                  <span
-                    class="badge-tag tabular"
-                    data-en={project.metricBadge.en}
-                    data-id={project.metricBadge.id}
-                  >
-                    {project.metricBadge.en}
-                  </span>
                 </div>
 
                 <h2 class="card-title">
@@ -202,49 +192,51 @@ const priorityProjectIds = new Set(
         ))
       }
     </div>
+
+    <nav
+      class="pagination-bar"
+      data-pagination="projects"
+      aria-label="Projects pagination"
+      hidden={initialSoftwareProjects.length <= PAGE_SIZE}
+    />
   </div>
 
-  <!-- Nested Panel 2: Work Experience -->
+  <!-- Nested Panel 2: Work Experience (Minimal Vertical Timeline) -->
   <div
     role="tabpanel"
     aria-labelledby="main-tab-work"
     data-main-panel="work"
     hidden
   >
-    <div class="grid-2">
+    <div class="timeline-list">
       {
-        EXPERIENCES.map((exp) => (
-          <article class="module-card">
-            <div class="module-card-media">
-              <MediaSlot
-                src={exp.media.src}
-                slotFile={exp.media.slotFile}
-                aspectLabel={exp.media.aspectLabel}
-                altEn={exp.media.alt.en}
-                altId={exp.media.alt.id}
-                hintEn={exp.media.hint.en}
-                hintId={exp.media.hint.id}
-              />
-            </div>
+        EXPERIENCES.map((exp, idx) => (
+          <article
+            class={idx === 0 ? 'timeline-item timeline-item--current' : 'timeline-item'}
+            data-page-item
+            hidden={idx >= PAGE_SIZE}
+          >
+            <span class="timeline-dot" aria-hidden="true" />
 
-            <div class="module-card-body">
-              <div>
-                <div class="card-top-row">
+            <div class="timeline-layout">
+              <div class="timeline-main">
+                <div class="row-meta">
                   <span class="card-period tabular">{exp.period}</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
                   <span class="card-period">{exp.location}</span>
                 </div>
 
                 <h2
-                  class="card-title"
+                  class="row-title"
                   data-en={exp.title.en}
                   data-id={exp.title.id}
                 >
                   {exp.title.en}
                 </h2>
 
-                <p class="card-org">{exp.organization}</p>
+                <p class="row-org">{exp.organization}</p>
 
-                <details class="card-details">
+                <details class="card-details row-details">
                   <summary>
                     <span
                       data-en={UI_COPY.nested.work.detailsToggle.en}
@@ -252,111 +244,71 @@ const priorityProjectIds = new Set(
                     >
                       {UI_COPY.nested.work.detailsToggle.en}
                     </span>
-                    <Icon name="chevron-down" size={16} class="details-chevron" />
+                    <Icon name="chevron-down" size={15} class="details-chevron" />
                   </summary>
                   <ul class="card-bullets">
-                    {exp.bullets.en.map((bullet, idx) => (
-                      <li data-en={bullet} data-id={exp.bullets.id[idx]}>
+                    {exp.bullets.en.map((bullet, bIdx) => (
+                      <li data-en={bullet} data-id={exp.bullets.id[bIdx]}>
                         {bullet}
                       </li>
                     ))}
                   </ul>
                 </details>
-              </div>
 
-              <div class="card-footer">
-                <div class="chip-row">
-                  {exp.tags.map((tag) => (
-                    <span class="chip chip--icon">
-                      <TechIcon label={tag} size={13} />
-                      <span>{tag}</span>
-                    </span>
-                  ))}
-                </div>
+                <div class="row-footer">
+                  <div class="chip-row">
+                    {exp.tags.map((tag) => (
+                      <span class="chip chip--icon">
+                        <TechIcon label={tag} size={12} />
+                        <span>{tag}</span>
+                      </span>
+                    ))}
+                  </div>
 
-                {exp.link && (
-                  <a
-                    class="card-ext-link"
-                    href={exp.link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon name="globe" size={14} />
-                    <span
-                      data-en={exp.link.label.en}
-                      data-id={exp.link.label.id}
+                  {exp.link && (
+                    <a
+                      class="card-ext-link"
+                      href={exp.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      {exp.link.label.en}
-                    </span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-
-  <!-- Nested Panel 3: Education -->
-  <div
-    role="tabpanel"
-    aria-labelledby="main-tab-education"
-    data-main-panel="education"
-    hidden
-  >
-    <div class="grid-2">
-      {
-        EDUCATIONS.map((edu) => (
-          <article class="module-card">
-            <div class="module-card-body">
-              <div>
-                <div class="card-top-row">
-                  <span class="card-period tabular">{edu.period}</span>
-                  <span
-                    class="badge-tag tabular"
-                    data-en={edu.highlight.en}
-                    data-id={edu.highlight.id}
-                  >
-                    {edu.highlight.en}
-                  </span>
+                      <Icon name="globe" size={14} />
+                      <span
+                        data-en={exp.link.label.en}
+                        data-id={exp.link.label.id}
+                      >
+                        {exp.link.label.en}
+                      </span>
+                    </a>
+                  )}
                 </div>
-
-                <h2 class="card-title" translate="no">
-                  {edu.institution}
-                </h2>
-
-                <p
-                  class="card-org"
-                  data-en={edu.degree.en}
-                  data-id={edu.degree.id}
-                >
-                  {edu.degree.en}
-                </p>
-
-                <p class="card-sub" style="margin-top: 0.25rem;">
-                  {edu.location}
-                </p>
               </div>
             </div>
           </article>
         ))
       }
     </div>
+
+    <nav
+      class="pagination-bar"
+      data-pagination="work"
+      aria-label="Work pagination"
+      hidden={EXPERIENCES.length <= PAGE_SIZE}
+    />
   </div>
 
-  <!-- Nested Panel 4: Leadership -->
+  <!-- Nested Panel 3: Leadership (Horizontal Spotlight Rows) -->
   <div
     role="tabpanel"
     aria-labelledby="main-tab-leadership"
     data-main-panel="leadership"
     hidden
   >
-    <div class="grid-2">
+    <div class="spotlight-list">
       {
-        LEADERSHIP_ITEMS.map((item) => (
-          <article class="module-card">
-            <div class="module-card-media module-card-media--4x3">
+        LEADERSHIP_ITEMS.map((item, idx) => (
+          <article class="spotlight-item" data-page-item hidden={idx >= PAGE_SIZE}>
+            <div class="thumb-frame thumb-frame--lead">
               <MediaSlot
                 src={item.media.src}
                 slotFile={item.media.slotFile}
@@ -365,53 +317,53 @@ const priorityProjectIds = new Set(
                 altId={item.media.alt.id}
                 hintEn={item.media.hint.en}
                 hintId={item.media.hint.id}
+                compact={true}
               />
             </div>
 
-            <div class="module-card-body">
-              <div>
-                <div class="card-top-row">
-                  <span class="card-period tabular">{item.period}</span>
-                  <span
-                    class="badge-tag"
-                    data-en={item.roleScope.en}
-                    data-id={item.roleScope.id}
-                  >
-                    {item.roleScope.en}
-                  </span>
-                </div>
-
-                <h2
-                  class="card-title"
-                  data-en={item.title.en}
-                  data-id={item.title.id}
+            <div class="spotlight-main">
+              <div class="row-meta">
+                <span class="card-period tabular">{item.period}</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span
+                  class="badge-tag"
+                  data-en={item.roleScope.en}
+                  data-id={item.roleScope.id}
                 >
-                  {item.title.en}
-                </h2>
-
-                <p class="card-org">{item.organization}</p>
-
-                <details class="card-details">
-                  <summary>
-                    <span
-                      data-en={UI_COPY.nested.leadership.detailsToggle.en}
-                      data-id={UI_COPY.nested.leadership.detailsToggle.id}
-                    >
-                      {UI_COPY.nested.leadership.detailsToggle.en}
-                    </span>
-                    <Icon name="chevron-down" size={16} class="details-chevron" />
-                  </summary>
-                  <p
-                    class="card-sub"
-                    data-en={item.detail.en}
-                    data-id={item.detail.id}
-                  >
-                    {item.detail.en}
-                  </p>
-                </details>
+                  {item.roleScope.en}
+                </span>
               </div>
 
-              <div class="card-footer">
+              <h2
+                class="row-title"
+                data-en={item.title.en}
+                data-id={item.title.id}
+              >
+                {item.title.en}
+              </h2>
+
+              <p class="row-org">{item.organization}</p>
+
+              <details class="card-details row-details">
+                <summary>
+                  <span
+                    data-en={UI_COPY.nested.leadership.detailsToggle.en}
+                    data-id={UI_COPY.nested.leadership.detailsToggle.id}
+                  >
+                    {UI_COPY.nested.leadership.detailsToggle.en}
+                  </span>
+                  <Icon name="chevron-down" size={15} class="details-chevron" />
+                </summary>
+                <p
+                  class="card-sub"
+                  data-en={item.detail.en}
+                  data-id={item.detail.id}
+                >
+                  {item.detail.en}
+                </p>
+              </details>
+
+              <div class="row-footer">
                 <div class="chip-row">
                   {item.tags.map((tag) => (
                     <span class="chip tabular">{tag}</span>
@@ -423,136 +375,112 @@ const priorityProjectIds = new Set(
         ))
       }
     </div>
+
+    <nav
+      class="pagination-bar"
+      data-pagination="leadership"
+      aria-label="Leadership pagination"
+      hidden={LEADERSHIP_ITEMS.length <= PAGE_SIZE}
+    />
   </div>
 
-  <!-- Nested Panel 5: Awards & Honors -->
+  <!-- Nested Panel 5: Awards & Honors (Image Gallery + Title Overlay + Click Modal) -->
   <div
     role="tabpanel"
     aria-labelledby="main-tab-awards"
     data-main-panel="awards"
     hidden
   >
-    <div class="grid-3">
+    <div class="visual-gallery">
       {
-        AWARD_ITEMS.map((award) => (
-          <article class="module-card">
-            <div class="module-card-media module-card-media--4x3">
-              <MediaSlot
-                src={award.media.src}
-                slotFile={award.media.slotFile}
-                aspectLabel={award.media.aspectLabel}
-                altEn={award.media.alt.en}
-                altId={award.media.alt.id}
-                hintEn={award.media.hint.en}
-                hintId={award.media.hint.id}
-              />
-            </div>
-
-            <div class="module-card-body">
-              <div>
-                <div class="card-top-row">
-                  <span class="card-period tabular">{award.year}</span>
-                  <span
-                    class="badge-tag"
-                    data-en={award.category.en}
-                    data-id={award.category.id}
-                  >
-                    {award.category.en}
-                  </span>
-                </div>
-
+        AWARD_ITEMS.map((award, idx) => (
+          <article class="visual-tile" data-page-item hidden={idx >= PAGE_SIZE}>
+            <button
+              type="button"
+              class="visual-tile-btn"
+              data-open-modal={`award:${award.id}`}
+            >
+              <div class="visual-tile-media">
+                <MediaSlot
+                  src={award.media.src}
+                  slotFile={award.media.slotFile}
+                  aspectLabel={award.media.aspectLabel}
+                  altEn={award.media.alt.en}
+                  altId={award.media.alt.id}
+                  hintEn={award.media.hint.en}
+                  hintId={award.media.hint.id}
+                  compact={true}
+                  tileOverlay={true}
+                />
+              </div>
+              <div class="visual-tile-overlay">
                 <h2
-                  class="card-title"
+                  class="visual-tile-title"
                   data-en={award.title.en}
                   data-id={award.title.id}
                 >
                   {award.title.en}
                 </h2>
-
-                <p class="card-org">{award.issuer}</p>
-
-                <details class="card-details">
-                  <summary>
-                    <span
-                      data-en={UI_COPY.nested.leadership.detailsToggle.en}
-                      data-id={UI_COPY.nested.leadership.detailsToggle.id}
-                    >
-                      {UI_COPY.nested.leadership.detailsToggle.en}
-                    </span>
-                    <Icon name="chevron-down" size={16} class="details-chevron" />
-                  </summary>
-                  <p
-                    class="card-sub"
-                    data-en={award.detail.en}
-                    data-id={award.detail.id}
-                  >
-                    {award.detail.en}
-                  </p>
-                </details>
               </div>
-
-              <div class="card-footer">
-                <div class="chip-row">
-                  {award.tags.map((tag) => (
-                    <span class="chip tabular">{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            </button>
           </article>
         ))
       }
     </div>
+
+    <nav
+      class="pagination-bar"
+      data-pagination="awards"
+      aria-label="Awards pagination"
+      hidden={AWARD_ITEMS.length <= PAGE_SIZE}
+    />
   </div>
 
-  <!-- Nested Panel 5: Certifications -->
+  <!-- Nested Panel 6: Certifications (Image Gallery + Title Overlay + Click Modal) -->
   <div
     role="tabpanel"
     aria-labelledby="main-tab-certifications"
     data-main-panel="certifications"
     hidden
   >
-    <div class="grid-3">
+    <div class="visual-gallery">
       {
-        CERTIFICATIONS.map((cert) => (
-          <article class="module-card">
-            <div class="module-card-media module-card-media--4x3">
-              <MediaSlot
-                src={cert.media.src}
-                slotFile={cert.media.slotFile}
-                aspectLabel={cert.media.aspectLabel}
-                altEn={cert.media.alt.en}
-                altId={cert.media.alt.id}
-                hintEn={cert.media.hint.en}
-                hintId={cert.media.hint.id}
-              />
-            </div>
-
-            <div class="module-card-body">
-              <div>
-                <div class="card-top-row">
-                  <span class="card-period tabular">{cert.year}</span>
-                  <span
-                    class="badge-tag"
-                    data-en={cert.focus.en}
-                    data-id={cert.focus.id}
-                  >
-                    {cert.focus.en}
-                  </span>
-                </div>
-
-                <h2 class="card-title">{cert.title}</h2>
-                <p class="card-org">{cert.issuer}</p>
-                {cert.credentialId && (
-                  <p class="card-sub tabular" style="margin-top: 0.25rem; font-size: 0.78125rem;">
-                    ID: {cert.credentialId}
-                  </p>
-                )}
+        CERTIFICATIONS.map((cert, idx) => (
+          <article class="visual-tile" data-page-item hidden={idx >= CERTIFICATIONS_PAGE_SIZE}>
+            <button
+              type="button"
+              class="visual-tile-btn"
+              data-open-modal={`cert:${cert.id}`}
+            >
+              <div class="visual-tile-media">
+                <MediaSlot
+                  src={cert.media.src}
+                  slotFile={cert.media.slotFile}
+                  aspectLabel={cert.media.aspectLabel}
+                  altEn={cert.media.alt.en}
+                  altId={cert.media.alt.id}
+                  hintEn={cert.media.hint.en}
+                  hintId={cert.media.hint.id}
+                  compact={true}
+                  tileOverlay={true}
+                  fallbackIssuer={cert.issuer}
+                  fallbackYear={cert.year}
+                />
               </div>
-            </div>
+              <div class="visual-tile-overlay">
+                <h2 class="visual-tile-title">{cert.title}</h2>
+              </div>
+            </button>
           </article>
         ))
       }
     </div>
+
+    <nav
+      class="pagination-bar"
+      data-pagination="certifications"
+      aria-label="Certifications pagination"
+      hidden={CERTIFICATIONS.length <= CERTIFICATIONS_PAGE_SIZE}
+    />
   </div>
 </section>

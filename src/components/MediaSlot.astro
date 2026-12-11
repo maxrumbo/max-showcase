@@ -10,6 +10,10 @@ interface Props {
   hintEn: string;
   hintId: string;
   priority?: boolean;
+  compact?: boolean;
+  tileOverlay?: boolean;
+  fallbackIssuer?: string;
+  fallbackYear?: string;
 }
 
 const {
@@ -21,6 +25,10 @@ const {
   hintEn,
   hintId,
   priority = false,
+  compact = false,
+  tileOverlay = false,
+  fallbackIssuer,
+  fallbackYear,
 } = Astro.props;
 ---
 
@@ -37,19 +45,44 @@ const {
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : undefined}
       />
+    ) : fallbackIssuer ? (
+      <div class={tileOverlay ? 'media-cert-thumb media-cert-thumb--tile' : 'media-cert-thumb'}>
+        <div class="media-cert-badge">
+          <Icon name="certificate" size={24} />
+        </div>
+        <span class="media-cert-issuer">{fallbackIssuer}</span>
+        {fallbackYear && <span class="media-cert-year tabular">{fallbackYear}</span>}
+      </div>
     ) : (
-      <div class="media-placeholder">
+      <div
+        class={[
+          'media-placeholder',
+          compact ? 'media-placeholder--compact' : '',
+          tileOverlay ? 'media-placeholder--tile' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        title={`public/media/${slotFile}`}
+      >
         <div class="media-placeholder-box">
-          <Icon name="image" size={20} />
-          <span class="media-placeholder-tag tabular">
-            Media Slot ({aspectLabel})
-          </span>
+          <Icon name="image" size={compact ? 15 : 20} />
+          {
+            !compact && (
+              <span class="media-placeholder-tag tabular">
+                Media Slot ({aspectLabel})
+              </span>
+            )
+          }
           <span class="media-placeholder-file" translate="no">
-            public/media/{slotFile}
+            {compact ? slotFile : `public/media/${slotFile}`}
           </span>
-          <span class="media-placeholder-hint" data-en={hintEn} data-id={hintId}>
-            {hintEn}
-          </span>
+          {
+            !compact && (
+              <span class="media-placeholder-hint" data-en={hintEn} data-id={hintId}>
+                {hintEn}
+              </span>
+            )
+          }
         </div>
       </div>
     )

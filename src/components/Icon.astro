@@ -5,6 +5,8 @@ import {
   BadgeCheck,
   Briefcase,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CircleAlert,
   Code2,
   Cpu,
@@ -26,6 +28,7 @@ import {
   X,
 } from 'lucide-static';
 import { siGithub, siWhatsapp } from 'simple-icons';
+import { renderDeviconSvg } from '../utils/techIcons';
 
 interface Props {
   name:
@@ -34,11 +37,17 @@ interface Props {
     | 'arrow-up-right'
     | 'close'
     | 'mail'
+    | 'gmail'
     | 'github'
+    | 'github-brand'
     | 'linkedin'
+    | 'linkedin-brand'
     | 'whatsapp'
+    | 'whatsapp-brand'
     | 'phone'
     | 'chevron-down'
+    | 'chevron-left'
+    | 'chevron-right'
     | 'image'
     | 'briefcase'
     | 'projects'
@@ -70,6 +79,8 @@ const lucideMap: Record<string, string> = {
   mail: Mail,
   phone: Phone,
   'chevron-down': ChevronDown,
+  'chevron-left': ChevronLeft,
+  'chevron-right': ChevronRight,
   image: Image,
   briefcase: Briefcase,
   projects: FolderGit2,
@@ -102,9 +113,63 @@ function formatLucideSvg(raw: string, px: number, extraClass: string) {
 
 const rawLucide = lucideMap[name];
 const lucideHtml = rawLucide ? formatLucideSvg(rawLucide, size, className) : null;
+const linkedinBrandHtml =
+  name === 'linkedin-brand' ? renderDeviconSvg('linkedin', size) : null;
+const githubBrandHtml =
+  name === 'github-brand' ? renderDeviconSvg('github', size) : null;
 ---
 
 {lucideHtml && <Fragment set:html={lucideHtml} />}
+{linkedinBrandHtml && <Fragment set:html={linkedinBrandHtml} />}
+{githubBrandHtml && <Fragment set:html={githubBrandHtml} />}
+
+{
+  name === 'gmail' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      class={`ui-icon ${className}`}
+    >
+      <path
+        fill="#4285f4"
+        d="M1.636 21.002h3.819V11.73L0 7.64v11.726c0 .904.732 1.636 1.636 1.636z"
+      />
+      <path
+        fill="#34a853"
+        d="M18.545 21.002h3.819c.904 0 1.636-.732 1.636-1.636V7.64l-5.455 4.09v9.272z"
+      />
+      <path
+        fill="#fbbc05"
+        d="M18.545 11.73V4.64l1.528-1.145C21.69 2.28 24 3.434 24 5.457V7.64l-5.455 4.09z"
+      />
+      <path
+        fill="#ea4335"
+        d="M5.455 11.73V4.64L12 9.548l6.545-4.91v7.09L12 16.64l-6.545-4.91z"
+      />
+      <path
+        fill="#c5221f"
+        d="M0 7.64V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64v7.09L0 7.64z"
+      />
+    </svg>
+  )
+}
+
+{
+  name === 'whatsapp-brand' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="#25D366"
+      aria-hidden="true"
+      class={`ui-icon ${className}`}
+    >
+      <path d={siWhatsapp.path} />
+    </svg>
+  )
+}
 
 {
   name === 'github' && (

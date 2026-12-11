@@ -1,59 +1,5 @@
 ---
-import {
-  siAstro,
-  siCapacitor,
-  siCloudflare,
-  siDocker,
-  siDotnet,
-  siExpress,
-  siFastapi,
-  siFirebase,
-  siGit,
-  siGithub,
-  siGithubactions,
-  siGo,
-  siGooglegemini,
-  siHuggingface,
-  siJavascript,
-  siJupyter,
-  siLaravel,
-  siLeaflet,
-  siMongodb,
-  siMysql,
-  siNextdotjs,
-  siNodedotjs,
-  siNotion,
-  siNumpy,
-  siPandas,
-  siPhp,
-  siPostgresql,
-  siPostman,
-  siPython,
-  siRabbitmq,
-  siReact,
-  siRedis,
-  siScikitlearn,
-  siSqlite,
-  siSwagger,
-  siTailwindcss,
-  siTypescript,
-} from 'simple-icons';
-import {
-  BarChart3,
-  Briefcase,
-  Code2,
-  Cpu,
-  Database,
-  FileText,
-  FlaskConical,
-  Layers,
-  LineChart,
-  Lock,
-  ShieldCheck,
-  Users,
-  Workflow,
-  Zap,
-} from 'lucide-static';
+import { getTechMeta, renderDeviconSvg } from '../utils/techIcons';
 
 interface Props {
   label: string;
@@ -61,78 +7,28 @@ interface Props {
 }
 
 const { label, size = 14 } = Astro.props;
+const meta = getTechMeta(label);
 
-const brandIcons: Array<{ match: RegExp; path: string }> = [
-  { match: /^astro/i, path: siAstro.path },
-  { match: /^react/i, path: siReact.path },
-  { match: /next\.?js/i, path: siNextdotjs.path },
-  { match: /\.net/i, path: siDotnet.path },
-  { match: /^go\b/i, path: siGo.path },
-  { match: /^python/i, path: siPython.path },
-  { match: /fastapi/i, path: siFastapi.path },
-  { match: /laravel/i, path: siLaravel.path },
-  { match: /^php/i, path: siPhp.path },
-  { match: /node\.?js/i, path: siNodedotjs.path },
-  { match: /express/i, path: siExpress.path },
-  { match: /capacitor/i, path: siCapacitor.path },
-  { match: /tailwind/i, path: siTailwindcss.path },
-  { match: /postgres/i, path: siPostgresql.path },
-  { match: /sqlite/i, path: siSqlite.path },
-  { match: /mysql/i, path: siMysql.path },
-  { match: /mongodb/i, path: siMongodb.path },
-  { match: /redis/i, path: siRedis.path },
-  { match: /rabbitmq/i, path: siRabbitmq.path },
-  { match: /firebase/i, path: siFirebase.path },
-  { match: /docker/i, path: siDocker.path },
-  { match: /actions/i, path: siGithubactions.path },
-  { match: /github/i, path: siGithub.path },
-  { match: /^git\b/i, path: siGit.path },
-  { match: /postman/i, path: siPostman.path },
-  { match: /swagger/i, path: siSwagger.path },
-  { match: /cloudflare/i, path: siCloudflare.path },
-  { match: /notion/i, path: siNotion.path },
-  { match: /typescript/i, path: siTypescript.path },
-  { match: /javascript/i, path: siJavascript.path },
-  { match: /gemini/i, path: siGooglegemini.path },
-  { match: /scikit/i, path: siScikitlearn.path },
-  { match: /leaflet/i, path: siLeaflet.path },
-  { match: /jupyter/i, path: siJupyter.path },
-  { match: /numpy/i, path: siNumpy.path },
-  { match: /pandas/i, path: siPandas.path },
-  { match: /indobert|huggingface/i, path: siHuggingface.path },
-];
+const deviconHtml =
+  meta.kind === 'devicon' ? renderDeviconSvg(meta.key, size) : null;
 
-const matchedBrand = brandIcons.find((item) => item.match.test(label));
-
-function getFallbackLucide(name: string): string {
-  if (/aes|vault|jwt|auth/i.test(name)) return Lock;
-  if (/signalr|realtime|fcm/i.test(name)) return Zap;
-  if (/pytest|postman|test|297/i.test(name)) return FlaskConical;
-  if (/5-fold|matplotlib|cv|rmse|ndcg/i.test(name)) return LineChart;
-  if (/isolationforest|ridge|ease|als|ml|nlp/i.test(name)) return Cpu;
-  if (/pareto|value-added|value|analytics/i.test(name)) return BarChart3;
-  if (/business case|case/i.test(name)) return Briefcase;
-  if (/bpmn|queuing|flow|sprint|\bbpr\b|heuristic/i.test(name)) return Workflow;
-  if (/cobit|pojk|pdp|nist|weill|risk|governance/i.test(name)) return ShieldCheck;
-  if (/wbs|requirement|charter|gap|root|csv|register/i.test(name)) return FileText;
-  if (/sql|db|alembic/i.test(name)) return Database;
-  if (/team|lead|mentor|sync|stakeholder/i.test(name)) return Users;
-  if (/architecture|layer|stack|zustand/i.test(name)) return Layers;
-  return Code2;
-}
-
-const fallbackRaw = matchedBrand ? null : getFallbackLucide(label);
-const fallbackHtml = fallbackRaw
-  ? fallbackRaw
-      .replace(/width="24"/, `width="${size}"`)
-      .replace(/height="24"/, `height="${size}"`)
-      .replace(/stroke-width="2"/, 'stroke-width="1.75"')
-      .replace(/<svg /, '<svg aria-hidden="true" class="tech-icon" ')
-  : null;
+const lucideHtml =
+  meta.kind === 'lucide'
+    ? meta.svg
+        .replace(/width="24"/, `width="${size}"`)
+        .replace(/height="24"/, `height="${size}"`)
+        .replace(/stroke-width="2"/, 'stroke-width="1.75"')
+        .replace(
+          /<svg /,
+          `<svg aria-hidden="true" class="tech-icon" style="--icon-tint: ${meta.tint}" `
+        )
+    : null;
 ---
 
 {
-  matchedBrand ? (
+  deviconHtml ? (
+    <Fragment set:html={deviconHtml} />
+  ) : meta.kind === 'brand' ? (
     <svg
       width={size}
       height={size}
@@ -140,10 +36,11 @@ const fallbackHtml = fallbackRaw
       fill="currentColor"
       aria-hidden="true"
       class="tech-icon"
+      style={`--icon-tint: ${meta.tint}`}
     >
-      <path d={matchedBrand.path} />
+      <path d={meta.path} />
     </svg>
   ) : (
-    fallbackHtml && <Fragment set:html={fallbackHtml} />
+    lucideHtml && <Fragment set:html={lucideHtml} />
   )
 }

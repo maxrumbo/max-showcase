@@ -3,11 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import HeroCompact from '../components/HeroCompact.astro';
 import NestedShowcase from '../components/NestedShowcase.astro';
+import SkillsSection from '../components/SkillsSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import ProjectModal from '../components/ProjectModal.astro';
-import { PROJECTS, UI_COPY } from '../data/portfolio';
+import { AWARD_ITEMS, CERTIFICATIONS, PROJECTS, UI_COPY } from '../data/portfolio';
 
 const serializedProjects = JSON.stringify(PROJECTS).replace(/</g, '\\u003c');
+const serializedAwards = JSON.stringify(AWARD_ITEMS).replace(/</g, '\\u003c');
+const serializedCerts = JSON.stringify(CERTIFICATIONS).replace(/</g, '\\u003c');
 const contactMessages = JSON.stringify({
   en: {
     sending: UI_COPY.contact.sending.en,
@@ -33,6 +36,7 @@ const contactMessages = JSON.stringify({
     <div class="container">
       <HeroCompact />
       <NestedShowcase />
+      <SkillsSection />
       <ContactSection />
     </div>
   </main>
@@ -46,6 +50,16 @@ const contactMessages = JSON.stringify({
   />
   <script
     type="application/json"
+    id="awards-payload"
+    set:html={serializedAwards}
+  />
+  <script
+    type="application/json"
+    id="certs-payload"
+    set:html={serializedCerts}
+  />
+  <script
+    type="application/json"
     id="contact-messages"
     set:html={contactMessages}
   />
@@ -53,9 +67,8 @@ const contactMessages = JSON.stringify({
   <script is:inline>
     (() => {
       const VALID_TABS = new Set([
-        'projects',
         'work',
-        'education',
+        'projects',
         'leadership',
         'awards',
         'certifications',
@@ -120,11 +133,20 @@ const contactMessages = JSON.stringify({
 
       // Language Switcher
       let currentLang = document.documentElement.lang === 'id' ? 'id' : 'en';
-      let activeProjectId = null;
+      let activeModalKey = null;
+      let renderAllPaginations = null;
 
       const projectsPayloadEl = document.getElementById('projects-payload');
       const projects = projectsPayloadEl
         ? JSON.parse(projectsPayloadEl.textContent || '[]')
+        : [];
+      const awardsPayloadEl = document.getElementById('awards-payload');
+      const awards = awardsPayloadEl
+        ? JSON.parse(awardsPayloadEl.textContent || '[]')
+        : [];
+      const certsPayloadEl = document.getElementById('certs-payload');
+      const certifications = certsPayloadEl
+        ? JSON.parse(certsPayloadEl.textContent || '[]')
         : [];
 
       const applyLanguage = (lang, persist = true) => {
@@ -169,8 +191,12 @@ const contactMessages = JSON.stringify({
           );
         });
 
-        if (activeProjectId && modal?.open) {
-          populateModal(activeProjectId);
+        if (activeModalKey && modal?.open) {
+          populateModal(activeModalKey);
+        }
+
+        if (typeof renderAllPaginations === 'function') {
+          renderAllPaginations();
         }
       };
 
@@ -274,21 +300,158 @@ const contactMessages = JSON.stringify({
         setMainTab(tabParam, false, false);
       });
 
-      // Projects Category Filter
+      // Projects Category Filter & Generic Pagination (Max 6 items per view)
+      const PAGE_SIZE = 6;
       const filterButtons = Array.from(document.querySelectorAll('[data-work-filter]'));
       const workCards = Array.from(document.querySelectorAll('.work-card'));
+      let activeProjectCategory = 'software';
+      const pageState = {
+        work: 1,
+        projects: 1,
+        leadership: 1,
+        awards: 1,
+        certifications: 1,
+      };
+
+      const createChevronIcon = (dir) => {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', '15');
+        svg.setAttribute('height', '15');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.75');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', dir === 'prev' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6');
+        svg.appendChild(path);
+        return svg;
+      };
+
+      const renderPagination = (panelId, scrollOnTurn = false) => {
+        const panel = document.querySelector(`[data-main-panel="${panelId}"]`);
+        const nav = document.querySelector(`[data-pagination="${panelId}"]`);
+        if (!panel || !nav) return;
+
+        let activeCards = [];
+        if (panelId === 'projects') {
+          workCards.forEach((card) => {
+            if (card.dataset.workCategory === activeProjectCategory) {
+              activeCards.push(card);
+            } else {
+              card.hidden = true;
+            }
+          });
+        } else {
+          activeCards = Array.from(panel.querySelectorAll('[data-page-item], .module-card'));
+        }
+
+        const pageSize = panelId === 'certifications' ? 9 : PAGE_SIZE;
+        const total = activeCards.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        const currentPage = Math.min(Math.max(1, pageState[panelId] || 1), totalPages);
+        pageState[panelId] = currentPage;
+
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+
+        activeCards.forEach((card, idx) => {
+          card.hidden = idx < start || idx >= end;
+        });
+
+        if (totalPages <= 1) {
+          nav.hidden = true;
+          nav.replaceChildren();
+          return;
+        }
+
+        nav.hidden = false;
+        const shownEnd = Math.min(end, total);
+        const meta = document.createElement('p');
+        meta.className = 'pagination-meta tabular';
+        meta.textContent =
+          currentLang === 'id'
+            ? `Menampilkan ${start + 1}–${shownEnd} dari ${total}`
+            : `Showing ${start + 1}–${shownEnd} of ${total}`;
+
+        const controls = document.createElement('div');
+        controls.className = 'pagination-controls';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'page-btn';
+        prevBtn.disabled = currentPage === 1;
+        prevBtn.setAttribute('aria-label', currentLang === 'id' ? 'Halaman sebelumnya' : 'Previous page');
+        prevBtn.appendChild(createChevronIcon('prev'));
+        prevBtn.addEventListener('click', () => {
+          if (currentPage > 1) {
+            pageState[panelId] = currentPage - 1;
+            renderPagination(panelId, true);
+          }
+        });
+        controls.appendChild(prevBtn);
+
+        for (let p = 1; p <= totalPages; p += 1) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'page-btn tabular';
+          btn.textContent = String(p);
+          btn.setAttribute('aria-label', currentLang === 'id' ? `Halaman ${p}` : `Page ${p}`);
+          if (p === currentPage) {
+            btn.setAttribute('aria-current', 'page');
+          }
+          btn.addEventListener('click', () => {
+            if (p !== currentPage) {
+              pageState[panelId] = p;
+              renderPagination(panelId, true);
+            }
+          });
+          controls.appendChild(btn);
+        }
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'page-btn';
+        nextBtn.disabled = currentPage === totalPages;
+        nextBtn.setAttribute('aria-label', currentLang === 'id' ? 'Halaman berikutnya' : 'Next page');
+        nextBtn.appendChild(createChevronIcon('next'));
+        nextBtn.addEventListener('click', () => {
+          if (currentPage < totalPages) {
+            pageState[panelId] = currentPage + 1;
+            renderPagination(panelId, true);
+          }
+        });
+        controls.appendChild(nextBtn);
+
+        nav.replaceChildren(meta, controls);
+
+        if (scrollOnTurn) {
+          const rect = panel.getBoundingClientRect();
+          if (rect.top < 76) {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        }
+      };
+
+      renderAllPaginations = () => {
+        Object.keys(pageState).forEach((id) => renderPagination(id, false));
+      };
 
       filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const selected = btn.dataset.workFilter || 'software';
+          activeProjectCategory = btn.dataset.workFilter || 'software';
+          pageState.projects = 1;
           filterButtons.forEach((item) => {
             item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
           });
-          workCards.forEach((card) => {
-            card.hidden = card.dataset.workCategory !== selected;
-          });
+          renderPagination('projects', false);
         });
       });
+
+      renderAllPaginations();
 
       // Native Case Study Modal
       const modal = document.getElementById('case-modal');
@@ -296,56 +459,158 @@ const contactMessages = JSON.stringify({
       const modalMeta = document.getElementById('case-modal-meta');
       const modalMedia = document.getElementById('case-modal-media');
       const modalContext = document.getElementById('case-modal-context');
+      const modalDeliverablesWrap = document.getElementById('case-modal-deliverables-wrap');
       const modalDeliverables = document.getElementById('case-modal-deliverables');
+      const modalStackWrap = document.getElementById('case-modal-stack-wrap');
       const modalStack = document.getElementById('case-modal-stack');
       const modalLink = document.getElementById('case-modal-link');
       const modalLinkLabel = document.getElementById('case-modal-link-label');
       const closeBtnPrimary = document.getElementById('case-modal-close');
       const closeBtnSecondary = document.getElementById('case-modal-close-secondary');
 
-      const populateModal = (projectId) => {
-        const project = projects.find((item) => item.id === projectId);
+      const renderModalMedia = (media) => {
+        if (!modalMedia) return;
+        modalMedia.replaceChildren();
+        const slot = document.createElement('div');
+        slot.className = 'media-slot';
+        if (media?.src) {
+          const img = document.createElement('img');
+          img.src = media.src;
+          img.alt = media.alt[currentLang];
+          img.width = 1280;
+          img.height = 720;
+          slot.appendChild(img);
+        } else if (media) {
+          const wrap = document.createElement('div');
+          wrap.className = 'media-placeholder';
+          const box = document.createElement('div');
+          box.className = 'media-placeholder-box';
+          const tag = document.createElement('span');
+          tag.className = 'media-placeholder-tag tabular';
+          tag.textContent = `Media Slot (${media.aspectLabel})`;
+          const file = document.createElement('span');
+          file.className = 'media-placeholder-file';
+          file.textContent = `public/media/${media.slotFile}`;
+          const hint = document.createElement('span');
+          hint.className = 'media-placeholder-hint';
+          hint.textContent = media.hint[currentLang];
+          box.append(tag, file, hint);
+          wrap.appendChild(box);
+          slot.appendChild(wrap);
+        }
+        modalMedia.appendChild(slot);
+      };
+
+      const renderModalChips = (chips) => {
+        if (!modalStack || !modalStackWrap) return;
+        modalStack.replaceChildren();
+        if (!chips || !chips.length) {
+          modalStackWrap.hidden = true;
+          return;
+        }
+        modalStackWrap.hidden = false;
+        chips.forEach((chipText) => {
+          const span = document.createElement('span');
+          span.className = 'chip';
+          span.textContent = chipText;
+          modalStack.appendChild(span);
+        });
+      };
+
+      const populateModal = (modalKey) => {
+        const keyStr = String(modalKey || '');
+        let kind = 'project';
+        let itemId = keyStr;
+        if (keyStr.includes(':')) {
+          const splitIdx = keyStr.indexOf(':');
+          kind = keyStr.slice(0, splitIdx);
+          itemId = keyStr.slice(splitIdx + 1);
+        }
+
+        if (kind === 'award') {
+          const award = awards.find((item) => item.id === itemId);
+          if (!award) return;
+          activeModalKey = keyStr;
+
+          if (modalTitle) modalTitle.textContent = award.title[currentLang];
+          if (modalMeta) modalMeta.textContent = `${award.issuer} — ${award.year}`;
+          renderModalMedia(award.media);
+          if (modalContext) modalContext.textContent = award.detail[currentLang];
+          if (modalDeliverablesWrap) modalDeliverablesWrap.hidden = true;
+          if (modalDeliverables) modalDeliverables.replaceChildren();
+          renderModalChips([award.category[currentLang], ...(award.tags || [])]);
+          if (modalLink) modalLink.hidden = true;
+          return;
+        }
+
+        if (kind === 'cert') {
+          const cert = certifications.find((item) => item.id === itemId);
+          if (!cert) return;
+          activeModalKey = keyStr;
+
+          if (modalTitle) modalTitle.textContent = cert.title;
+          if (modalMeta) modalMeta.textContent = `${cert.issuer} — ${cert.year}`;
+          if (cert.media?.src) {
+            renderModalMedia(cert.media);
+          } else if (modalMedia) {
+            modalMedia.replaceChildren();
+            const slot = document.createElement('div');
+            slot.className = 'media-slot';
+            const card = document.createElement('div');
+            card.className = 'media-cert-thumb';
+            const badge = document.createElement('div');
+            badge.className = 'media-cert-badge';
+            badge.textContent = 'CERT';
+            const issuerEl = document.createElement('span');
+            issuerEl.className = 'media-cert-issuer';
+            issuerEl.textContent = cert.issuer;
+            const yearEl = document.createElement('span');
+            yearEl.className = 'media-cert-year tabular';
+            yearEl.textContent = cert.year;
+            card.append(badge, issuerEl, yearEl);
+            slot.appendChild(card);
+            modalMedia.appendChild(slot);
+          }
+          if (modalContext) {
+            const credSuffix = cert.credentialId
+              ? (currentLang === 'id'
+                  ? ` ID Kredensial: ${cert.credentialId}.`
+                  : ` Credential ID: ${cert.credentialId}.`)
+              : '';
+            modalContext.textContent =
+              currentLang === 'id'
+                ? `Diterbitkan oleh ${cert.issuer} (${cert.year}) pada bidang ${cert.focus.id}.${credSuffix}`
+                : `Issued by ${cert.issuer} (${cert.year}) with a focus on ${cert.focus.en}.${credSuffix}`;
+          }
+          if (modalDeliverablesWrap) modalDeliverablesWrap.hidden = true;
+          if (modalDeliverables) modalDeliverables.replaceChildren();
+          renderModalChips([cert.focus[currentLang], cert.year]);
+          if (modalLink && modalLinkLabel) {
+            if (cert.credentialUrl) {
+              modalLink.href = cert.credentialUrl;
+              modalLinkLabel.textContent =
+                currentLang === 'id' ? 'Lihat kredensial' : 'View credential';
+              modalLink.hidden = false;
+            } else {
+              modalLink.hidden = true;
+            }
+          }
+          return;
+        }
+
+        const project = projects.find((item) => item.id === itemId);
         if (!project) return;
-        activeProjectId = projectId;
+        activeModalKey = `project:${itemId}`;
 
         if (modalTitle) modalTitle.textContent = project.title;
         if (modalMeta) {
           modalMeta.textContent = `${project.role[currentLang]} — ${project.period}`;
         }
-        if (modalMedia) {
-          modalMedia.replaceChildren();
-          const slot = document.createElement('div');
-          slot.className = 'media-slot';
-          if (project.media?.src) {
-            const img = document.createElement('img');
-            img.src = project.media.src;
-            img.alt = project.media.alt[currentLang];
-            img.width = 1280;
-            img.height = 720;
-            slot.appendChild(img);
-          } else if (project.media) {
-            const wrap = document.createElement('div');
-            wrap.className = 'media-placeholder';
-            const box = document.createElement('div');
-            box.className = 'media-placeholder-box';
-            const tag = document.createElement('span');
-            tag.className = 'media-placeholder-tag tabular';
-            tag.textContent = `Media Slot (${project.media.aspectLabel})`;
-            const file = document.createElement('span');
-            file.className = 'media-placeholder-file';
-            file.textContent = `public/media/${project.media.slotFile}`;
-            const hint = document.createElement('span');
-            hint.className = 'media-placeholder-hint';
-            hint.textContent = project.media.hint[currentLang];
-            box.append(tag, file, hint);
-            wrap.appendChild(box);
-            slot.appendChild(wrap);
-          }
-          modalMedia.appendChild(slot);
-        }
+        renderModalMedia(project.media);
         if (modalContext) modalContext.textContent = project.context[currentLang];
 
-        if (modalDeliverables) {
+        if (modalDeliverables && modalDeliverablesWrap) {
+          modalDeliverablesWrap.hidden = false;
           modalDeliverables.replaceChildren();
           project.deliverables[currentLang].forEach((line) => {
             const li = document.createElement('li');
@@ -354,15 +619,7 @@ const contactMessages = JSON.stringify({
           });
         }
 
-        if (modalStack) {
-          modalStack.replaceChildren();
-          project.stack.forEach((tech) => {
-            const span = document.createElement('span');
-            span.className = 'chip';
-            span.textContent = tech;
-            modalStack.appendChild(span);
-          });
-        }
+        renderModalChips(project.stack);
 
         if (modalLink && modalLinkLabel) {
           if (project.link) {
@@ -379,7 +636,16 @@ const contactMessages = JSON.stringify({
         trigger.addEventListener('click', () => {
           const projectId = trigger.getAttribute('data-open-project');
           if (!projectId || !modal) return;
-          populateModal(projectId);
+          populateModal(`project:${projectId}`);
+          modal.showModal();
+        });
+      });
+
+      document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const modalKey = trigger.getAttribute('data-open-modal');
+          if (!modalKey || !modal) return;
+          populateModal(modalKey);
           modal.showModal();
         });
       });
@@ -388,7 +654,7 @@ const contactMessages = JSON.stringify({
       closeBtnSecondary?.addEventListener('click', () => modal?.close());
 
       modal?.addEventListener('close', () => {
-        activeProjectId = null;
+        activeModalKey = null;
       });
 
       if (modal && !('closedBy' in HTMLDialogElement.prototype)) {
@@ -609,6 +875,32 @@ const contactMessages = JSON.stringify({
           if (waFallback) waFallback.hidden = false;
           if (statusWrap) statusWrap.hidden = false;
         });
+      }
+
+      // Hero Scroll Cue: hide when scrolled down or clicked, reappear when scrolled back to top
+      const scrollWrap = document.getElementById('hero-scroll-wrap');
+      const scrollBtn = scrollWrap?.querySelector('.hero-scroll-btn');
+      if (scrollWrap) {
+        let scrollingFromClick = false;
+        let clickGuardTimer = 0;
+        const syncScrollCue = () => {
+          if (window.scrollY > 28) {
+            scrollingFromClick = false;
+            scrollWrap.classList.add('is-dismissed');
+          } else if (!scrollingFromClick) {
+            scrollWrap.classList.remove('is-dismissed');
+          }
+        };
+        scrollBtn?.addEventListener('click', () => {
+          scrollingFromClick = true;
+          window.clearTimeout(clickGuardTimer);
+          clickGuardTimer = window.setTimeout(() => {
+            scrollingFromClick = false;
+          }, 900);
+          scrollWrap.classList.add('is-dismissed');
+        });
+        window.addEventListener('scroll', syncScrollCue, { passive: true });
+        syncScrollCue();
       }
     })();
   </script>

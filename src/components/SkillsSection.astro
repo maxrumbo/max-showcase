@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+import TechIcon from './TechIcon.astro';
+import { getTechMeta } from '../utils/techIcons';
+import { DISCIPLINE_GROUPS } from '../data/portfolio';
+
+const discIcons = {
+  engineering: 'code',
+  leadership: 'layers',
+} as const;
+---
+
+<section class="skills-section" id="skills" aria-label="Skills">
+  <div class="skills-panel">
+    <div class="skills-header">
+      <div
+        class="skills-tablist"
+        role="tablist"
+        data-tablist="discipline"
+        aria-label="Skills categories"
+      >
+        {
+          DISCIPLINE_GROUPS.map((group, idx) => (
+            <button
+              type="button"
+              id={`cap-tab-${group.id}`}
+              class="skills-underline-tab"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-cap-tab={group.id}
+            >
+              <Icon name={discIcons[group.id]} size={15} />
+              <span data-en={group.tabLabel.en} data-id={group.tabLabel.id}>
+                {group.tabLabel.en}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      DISCIPLINE_GROUPS.map((group, idx) => (
+        <div
+          role="tabpanel"
+          aria-labelledby={`cap-tab-${group.id}`}
+          data-cap-panel={group.id}
+          hidden={idx !== 0}
+        >
+          {group.id === 'engineering' ? (
+            <div class="skills-logo-grid">
+              {group.chips.map((item) => (
+                <div
+                  class="skill-logo-tile"
+                  role="img"
+                  aria-label={item}
+                  data-tip={item}
+                  title={item}
+                  style={`--icon-tint: ${getTechMeta(item).tint}`}
+                >
+                  <TechIcon label={item} size={30} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div class="skills-delivery-grid">
+              {group.chips.map((item) => (
+                <div class="skill-text-cell" style={`--icon-tint: ${getTechMeta(item).tint}`}>
+                  <TechIcon label={item} size={24} />
+                  <span class="skill-name">{item}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>

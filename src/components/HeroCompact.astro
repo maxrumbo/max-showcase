@@ -1,50 +1,42 @@
 ---
 import Icon from './Icon.astro';
 import MediaSlot from './MediaSlot.astro';
-import TechIcon from './TechIcon.astro';
 import {
-  DISCIPLINE_GROUPS,
+  EDUCATIONS,
   HERO_PORTRAIT,
   SITE_META,
   UI_COPY,
 } from '../data/portfolio';
-
-const discIcons = {
-  engineering: 'code',
-  leadership: 'layers',
-} as const;
 ---
 
 <section class="hero-compact" id="top">
-  <div class="hero-grid">
-    <div class="hero-identity">
-      <div class="identity-head">
-        <div
-          class="portrait-thumb"
-          title={`public/media/${HERO_PORTRAIT.slotFile}`}
-        >
-          <MediaSlot
-            src={HERO_PORTRAIT.src}
-            slotFile={HERO_PORTRAIT.slotFile}
-            aspectLabel={HERO_PORTRAIT.aspectLabel}
-            altEn={HERO_PORTRAIT.alt.en}
-            altId={HERO_PORTRAIT.alt.id}
-            hintEn={HERO_PORTRAIT.hint.en}
-            hintId={HERO_PORTRAIT.hint.id}
-            priority={true}
-          />
-        </div>
+  <div class="hero-top-grid">
+    <div
+      class="hero-portrait-frame"
+      title={`public/media/${HERO_PORTRAIT.slotFile}`}
+    >
+      <MediaSlot
+        src={HERO_PORTRAIT.src}
+        slotFile={HERO_PORTRAIT.slotFile}
+        aspectLabel={HERO_PORTRAIT.aspectLabel}
+        altEn={HERO_PORTRAIT.alt.en}
+        altId={HERO_PORTRAIT.alt.id}
+        hintEn={HERO_PORTRAIT.hint.en}
+        hintId={HERO_PORTRAIT.hint.id}
+        priority={true}
+      />
+    </div>
 
-        <div>
-          <h1 class="identity-name-h1" translate="no">{SITE_META.name}</h1>
-          <p
-            class="identity-role-only"
-            data-en={UI_COPY.hero.roleTitle.en}
-            data-id={UI_COPY.hero.roleTitle.id}
-          >
-            {UI_COPY.hero.roleTitle.en}
-          </p>
-        </div>
+    <div class="hero-identity">
+      <div>
+        <h1 class="identity-name-h1" translate="no">{SITE_META.name}</h1>
+        <p
+          class="identity-role-only"
+          data-en={UI_COPY.hero.roleTitle.en}
+          data-id={UI_COPY.hero.roleTitle.id}
+        >
+          {UI_COPY.hero.roleTitle.en}
+        </p>
       </div>
 
       <p
@@ -90,66 +82,49 @@ const discIcons = {
         </a>
       </div>
     </div>
+  </div>
 
-    <div class="skills-panel">
-      <div class="skills-header">
-        <div class="skills-heading-group">
-          <span
-            class="tile-title"
-            data-en={UI_COPY.hero.stackTitle.en}
-            data-id={UI_COPY.hero.stackTitle.id}
-          >
-            {UI_COPY.hero.stackTitle.en}
+  <div id="hero-scroll-wrap" class="hero-scroll-wrap">
+    <a
+      href="#showcase-hub"
+      class="hero-scroll-btn"
+      data-aria-en="Scroll to showcase"
+      data-aria-id="Gulir ke showcase"
+      aria-label="Scroll to showcase"
+    >
+      <span data-en="Explore showcase" data-id="Jelajahi showcase">Explore showcase</span>
+      <Icon name="chevron-down" size={16} />
+    </a>
+  </div>
+
+  <div
+    class="edu-strip"
+    role="region"
+    data-aria-en={UI_COPY.nested.tabs.education.en}
+    data-aria-id={UI_COPY.nested.tabs.education.id}
+    aria-label={UI_COPY.nested.tabs.education.en}
+  >
+    {
+      EDUCATIONS.map((edu) => (
+        <div class="edu-strip-item">
+          <span class="edu-strip-icon" aria-hidden="true">
+            <Icon name="education" size={15} />
           </span>
-        </div>
-
-        <div
-          class="segmented"
-          role="tablist"
-          data-tablist="discipline"
-          aria-label="Skills categories"
-        >
-          {
-            DISCIPLINE_GROUPS.map((group, idx) => (
-              <button
-                type="button"
-                id={`cap-tab-${group.id}`}
-                class="segmented-btn"
-                role="tab"
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                data-cap-tab={group.id}
-              >
-                <Icon name={discIcons[group.id]} size={14} />
-                <span data-en={group.tabLabel.en} data-id={group.tabLabel.id}>
-                  {group.tabLabel.en}
-                </span>
-              </button>
-            ))
-          }
-        </div>
-      </div>
-
-      {
-        DISCIPLINE_GROUPS.map((group, idx) => (
-          <div
-            role="tabpanel"
-            aria-labelledby={`cap-tab-${group.id}`}
-            data-cap-panel={group.id}
-            hidden={idx !== 0}
-          >
-            <div class="skills-grid">
-              {group.chips.map((item) => (
-                <div class="skill-cell">
-                  <span class="skill-icon-box">
-                    <TechIcon label={item} size={17} />
-                  </span>
-                  <span class="skill-name">{item}</span>
-                </div>
-              ))}
+          <div class="edu-strip-text">
+            <div class="edu-strip-top">
+              <strong class="edu-strip-school" translate="no">{edu.institution}</strong>
+              <span class="edu-strip-period tabular">{edu.period}</span>
             </div>
+            <p
+              class="edu-strip-degree"
+              data-en={edu.degree.en}
+              data-id={edu.degree.id}
+            >
+              {edu.degree.en}
+            </p>
           </div>
-        ))
-      }
-    </div>
+        </div>
+      ))
+    }
   </div>
 </section>
