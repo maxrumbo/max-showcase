@@ -534,7 +534,27 @@ const contactMessages = JSON.stringify({
 
           if (modalTitle) modalTitle.textContent = award.title[currentLang];
           if (modalMeta) modalMeta.textContent = `${award.issuer} — ${award.year}`;
-          renderModalMedia(award.media);
+          if (award.extraMedia?.length && modalMedia) {
+            modalMedia.replaceChildren();
+            const pair = document.createElement('div');
+            pair.className = 'modal-media-pair';
+            [award.media, ...award.extraMedia].forEach((m) => {
+              const slot = document.createElement('div');
+              slot.className = 'media-slot modal-media-item';
+              if (m?.src) {
+                const img = document.createElement('img');
+                img.src = m.src;
+                img.alt = m.alt[currentLang];
+                img.width = 1280;
+                img.height = 960;
+                slot.appendChild(img);
+              }
+              pair.appendChild(slot);
+            });
+            modalMedia.appendChild(pair);
+          } else {
+            renderModalMedia(award.media);
+          }
           if (modalContext) modalContext.textContent = award.detail[currentLang];
           if (modalDeliverablesWrap) modalDeliverablesWrap.hidden = true;
           if (modalDeliverables) modalDeliverables.replaceChildren();

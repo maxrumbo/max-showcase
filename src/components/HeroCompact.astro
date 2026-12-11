@@ -108,12 +108,22 @@ import {
       EDUCATIONS.map((edu) => (
         <div class="edu-strip-item">
           <span class="edu-strip-icon" aria-hidden="true">
-            <Icon name="education" size={15} />
+            {edu.logo ? (
+              <img src={edu.logo} alt="" width="40" height="40" loading="eager" />
+            ) : (
+              <Icon name="education" size={15} />
+            )}
           </span>
           <div class="edu-strip-text">
             <div class="edu-strip-top">
               <strong class="edu-strip-school" translate="no">{edu.institution}</strong>
-              <span class="edu-strip-period tabular">{edu.period}</span>
+              <span
+                class="edu-strip-period tabular"
+                data-en={edu.period.en}
+                data-id={edu.period.id}
+              >
+                {edu.period.en}
+              </span>
             </div>
             <p
               class="edu-strip-degree"

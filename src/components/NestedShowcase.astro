@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import MediaSlot from './MediaSlot.astro';
 import TechIcon from './TechIcon.astro';
+import CertCompanyLogo from './CertCompanyLogo.astro';
 import {
   AWARD_ITEMS,
   CERTIFICATIONS,
@@ -453,22 +454,18 @@ const initialVisibleProjectIds = new Set(
               data-open-modal={`cert:${cert.id}`}
             >
               <div class="visual-tile-media">
-                <MediaSlot
-                  src={cert.media.src}
-                  slotFile={cert.media.slotFile}
-                  aspectLabel={cert.media.aspectLabel}
-                  altEn={cert.media.alt.en}
-                  altId={cert.media.alt.id}
-                  hintEn={cert.media.hint.en}
-                  hintId={cert.media.hint.id}
-                  compact={true}
-                  tileOverlay={true}
-                  fallbackIssuer={cert.issuer}
-                  fallbackYear={cert.year}
-                />
+                <CertCompanyLogo brand={cert.brand} />
               </div>
               <div class="visual-tile-overlay">
-                <h2 class="visual-tile-title">{cert.title}</h2>
+                <h2 class="visual-tile-title">
+                  {cert.id === 'cert-dbs' ? (
+                    <>
+                      Coding Camp 2026<br />Full-Stack Web Developer
+                    </>
+                  ) : (
+                    cert.title
+                  )}
+                </h2>
               </div>
             </button>
           </article>

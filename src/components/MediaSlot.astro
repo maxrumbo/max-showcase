@@ -42,7 +42,8 @@ const {
         data-alt-id={altId}
         width="1280"
         height="720"
-        loading={priority ? 'eager' : 'lazy'}
+        loading="eager"
+        decoding={priority ? 'sync' : 'async'}
         fetchpriority={priority ? 'high' : undefined}
       />
     ) : fallbackIssuer ? (

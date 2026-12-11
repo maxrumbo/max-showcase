@@ -1,0 +1,116 @@
+---
+import deviconCollection from '@iconify-json/devicon/icons.json';
+import { siCisco } from 'simple-icons';
+import type { CertBrandId } from '../data/portfolio';
+
+interface Props {
+  brand: CertBrandId;
+}
+
+const { brand } = Astro.props;
+
+const icons = deviconCollection.icons as Record<string, { body: string }>;
+const awsBody = (icons.amazonwebservices?.body ?? '').replace(/#252f3e/gi, 'currentColor');
+const googleWordmarkBody = icons['google-wordmark']?.body ?? '';
+const ibmUid = Math.random().toString(36).slice(2, 8);
+const ibmPatternId = `ibm-stripes-${ibmUid}`;
+const ibmMaskId = `ibm-mask-${ibmUid}`;
+---
+
+<div class="cert-logo-canvas" aria-hidden="true">
+  <div class="cert-logo-stage">
+    {
+      brand === 'aws' && (
+        <svg class="cert-brand-svg cert-brand-svg--aws" viewBox="0 16 128 92" set:html={awsBody} />
+      )
+    }
+
+    {
+      brand === 'google' && (
+        <svg
+          class="cert-brand-svg cert-brand-svg--google"
+          viewBox="0 38 128 52"
+          set:html={googleWordmarkBody}
+        />
+      )
+    }
+
+    {
+      brand === 'cisco' && (
+        <svg class="cert-brand-svg cert-brand-svg--cisco" viewBox="0 0 24 24" fill="#1BA0D7">
+          <path d={siCisco.path} />
+        </svg>
+      )
+    }
+
+    {
+      brand === 'microsoft' && (
+        <div class="cert-brand-lockup">
+          <svg class="cert-brand-square" viewBox="0 0 23 23">
+            <rect x="1" y="1" width="10" height="10" fill="#F25022" />
+            <rect x="12" y="1" width="10" height="10" fill="#7FBA00" />
+            <rect x="1" y="12" width="10" height="10" fill="#00A4EF" />
+            <rect x="12" y="12" width="10" height="10" fill="#FFB900" />
+          </svg>
+          <span class="cert-brand-wordmark">Microsoft</span>
+        </div>
+      )
+    }
+
+    {
+      brand === 'ibm' && (
+        <svg class="cert-brand-svg cert-brand-svg--ibm" viewBox="0 0 120 48">
+          <defs>
+            <pattern id={ibmPatternId} width="120" height="6" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="120" height="3.6" fill="#ffffff" />
+            </pattern>
+            <mask id={ibmMaskId}>
+              <rect x="0" y="0" width="120" height="48" fill={`url(#${ibmPatternId})`} />
+            </mask>
+          </defs>
+          <text
+            x="60"
+            y="38"
+            text-anchor="middle"
+            font-family="Georgia, 'Times New Roman', serif"
+            font-weight="900"
+            font-size="42"
+            letter-spacing="4"
+            fill="light-dark(#0F62FE, #4589FF)"
+            mask={`url(#${ibmMaskId})`}
+          >
+            IBM
+          </text>
+        </svg>
+      )
+    }
+
+    {
+      brand === 'dbs-dicoding' && (
+        <div class="cert-brand-lockup cert-brand-lockup--dual">
+          <span class="cert-logo-badge cert-logo-badge--dbs">
+            <img src="/media/logos/dbs.png" alt="DBS Foundation" width="500" height="500" loading="lazy" />
+          </span>
+          <span class="cert-co-sep">×</span>
+          <span class="cert-logo-badge cert-logo-badge--dicoding">
+            <img src="/media/logos/dicoding.png" alt="Dicoding" width="500" height="365" loading="lazy" />
+          </span>
+        </div>
+      )
+    }
+
+    {
+      brand === 'ekraf-dicoding' && (
+        <div class="cert-brand-lockup cert-brand-lockup--dual">
+          <span class="cert-logo-badge cert-logo-badge--bdt">
+            <img src="/media/logos/bdt.png" alt="Badan Ekraf Digital Talent" width="186" height="71" loading="lazy" />
+          </span>
+          <span class="cert-co-sep">×</span>
+          <span class="cert-logo-badge cert-logo-badge--dicoding">
+            <img src="/media/logos/dicoding.png" alt="Dicoding" width="500" height="365" loading="lazy" />
+          </span>
+        </div>
+      )
+    }
+  </div>
+</div>

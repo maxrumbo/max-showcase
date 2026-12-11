@@ -72,8 +72,9 @@ export interface ExperienceEntry {
 export interface EducationEntry {
   id: string;
   institution: string;
+  logo?: string;
   degree: LocalizedText;
-  period: string;
+  period: LocalizedText;
   location: string;
   highlight: LocalizedText;
 }
@@ -97,11 +98,22 @@ export interface AwardEntry {
   category: LocalizedText;
   tags: string[];
   media: MediaConfig;
+  extraMedia?: MediaConfig[];
   detail: LocalizedText;
 }
 
+export type CertBrandId =
+  | 'dbs-dicoding'
+  | 'aws'
+  | 'ekraf-dicoding'
+  | 'microsoft'
+  | 'ibm'
+  | 'google'
+  | 'cisco';
+
 export interface CertificationEntry {
   id: string;
+  brand: CertBrandId;
   title: string;
   issuer: string;
   year: string;
@@ -472,8 +484,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'maya',
     category: 'software',
     media: {
-      src: undefined,
-      slotFile: 'maya-software.webp',
+      src: '/media/maya.png',
+      slotFile: 'maya.png',
       aspectLabel: '4:3',
       alt: {
         en: 'M.A.Y.A. multi-device dashboard and Android app preview',
@@ -521,8 +533,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'pardalani',
     category: 'software',
     media: {
-      src: undefined,
-      slotFile: 'pardalani.webp',
+      src: '/media/pardalani.jpg',
+      slotFile: 'pardalani.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'PARDALANI hub dashboard and courier mobile app screenshot',
@@ -570,8 +582,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'quadrals',
     category: 'software',
     media: {
-      src: undefined,
-      slotFile: 'quadrals-software.webp',
+      src: '/media/quadrals-software.png',
+      slotFile: 'quadrals-software.png',
       aspectLabel: '4:3',
       alt: {
         en: 'QuadraLS POS Sandbox UI and Swagger API docs screenshot',
@@ -619,8 +631,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'strayline',
     category: 'software',
     media: {
-      src: undefined,
-      slotFile: 'strayline-software.webp',
+      src: '/media/strayline.jpg',
+      slotFile: 'strayline.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'Strayline 5-page risk screening web dashboard screenshot',
@@ -668,8 +680,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'diskominfo',
     category: 'software',
     media: {
-      src: undefined,
-      slotFile: 'diskominfo.webp',
+      src: '/media/diskominfo.jpg',
+      slotFile: 'diskominfo.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'Diskominfo Kota Pematangsiantar web portal screenshot',
@@ -721,8 +733,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'sawit',
     category: 'software',
     media: {
-      src: undefined,
-      slotFile: 'sawit.webp',
+      src: '/media/sawit.jpg',
+      slotFile: 'sawit.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'SAWIT personal finance web application screenshot',
@@ -774,8 +786,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'openjob',
     category: 'software',
     media: {
-      src: undefined,
-      slotFile: 'openjob.webp',
+      src: '/media/openjob.png',
+      slotFile: 'openjob.png',
       aspectLabel: '4:3',
       alt: {
         en: 'OpenJob Swagger API docs or Postman checks screenshot',
@@ -823,8 +835,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'nalarpublik',
     category: 'software',
     media: {
-      src: undefined,
-      slotFile: 'nalarpublik.webp',
+      src: '/media/nalarpublik.jpg',
+      slotFile: 'nalarpublik.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'NalarPublik interactive budget gap map and Next.js dashboard screenshot',
@@ -878,8 +890,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'strayline',
     category: 'ai-ml',
     media: {
-      src: undefined,
-      slotFile: 'strayline-ai.webp',
+      src: '/media/strayline.jpg',
+      slotFile: 'strayline.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'Strayline Isolation Forest score gauge and What-If explanation screen',
@@ -927,8 +939,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'quadrals',
     category: 'ai-ml',
     media: {
-      src: undefined,
-      slotFile: 'quadrals-ai.webp',
+      src: '/media/quadrals-ai.png',
+      slotFile: 'quadrals-ai.png',
       aspectLabel: '4:3',
       alt: {
         en: 'QuadraLS recommendation model comparison chart',
@@ -976,8 +988,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'sawit',
     category: 'ai-ml',
     media: {
-      src: undefined,
-      slotFile: 'sawit-ai.webp',
+      src: '/media/sawit.jpg',
+      slotFile: 'sawit.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'SAWIT IndoBERT NLP expense categorization flow',
@@ -1029,8 +1041,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'maya',
     category: 'ai-ml',
     media: {
-      src: undefined,
-      slotFile: 'maya-ai.webp',
+      src: '/media/maya.png',
+      slotFile: 'maya.png',
       aspectLabel: '4:3',
       alt: {
         en: 'M.A.Y.A. Gemini 2.5 Flash AI chat and memory context diagram',
@@ -1080,8 +1092,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'strayline',
     category: 'data',
     media: {
-      src: undefined,
-      slotFile: 'strayline-data.webp',
+      src: '/media/strayline.jpg',
+      slotFile: 'strayline.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'Strayline transaction EDA correlation matrix and feature distribution',
@@ -1129,8 +1141,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'quadrals',
     category: 'data',
     media: {
-      src: undefined,
-      slotFile: 'quadrals-data.webp',
+      src: '/media/quadrals-data.png',
+      slotFile: 'quadrals-data.png',
       aspectLabel: '4:3',
       alt: {
         en: 'QuadraLS user-item rating heatmap and 5-fold benchmark chart',
@@ -1178,16 +1190,16 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'campus-bpr',
     category: 'data',
     media: {
-      src: undefined,
-      slotFile: 'campus-bpr-data.webp',
+      src: '/media/campus-bpr.png',
+      slotFile: 'campus-bpr.png',
       aspectLabel: '4:3',
       alt: {
-        en: 'Campus Academic BPR Pareto chart and queuing simulation metrics',
-        id: 'Grafik Pareto dan simulasi antrean Analisis Proses Akademik',
+        en: 'Campus Academic Business Process Management report cover',
+        id: 'Sampul laporan Tugas Besar Manajemen Proses Bisnis Akademik',
       },
       hint: {
-        en: 'Pareto issue analysis chart or queuing simulation table',
-        id: 'Grafik Pareto masalah proses atau tabel simulasi antrean',
+        en: 'Campus Academic BPR report',
+        id: 'Laporan Manajemen Proses Bisnis Akademik',
       },
     },
     title: 'Campus Academic BPR',
@@ -1229,16 +1241,16 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'bsn-blueprint',
     category: 'systems',
     media: {
-      src: undefined,
-      slotFile: 'bsn-blueprint.webp',
+      src: '/media/bsn-blueprint.png',
+      slotFile: 'bsn-blueprint.png',
       aspectLabel: '4:3',
       alt: {
-        en: 'Bank Surya Nusantara 6-layer composable architecture diagram',
-        id: 'Diagram arsitektur composable 6-lapis Bank Surya Nusantara',
+        en: 'Bank Surya Nusantara IT Strategy & Governance Blueprint document',
+        id: 'Dokumen IT Strategy & Governance Blueprint PT Bank Surya Nusantara',
       },
       hint: {
-        en: '6-layer architecture or IT strategy roadmap slide',
-        id: 'Diagram arsitektur 6-lapis atau slide roadmap strategis',
+        en: 'BSN IT Strategy & Governance Blueprint',
+        id: 'Dokumen IT Strategy & Governance Blueprint BSN',
       },
     },
     title: 'Bank Surya Nusantara (BSN)',
@@ -1278,16 +1290,16 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'campus-bpr',
     category: 'systems',
     media: {
-      src: undefined,
-      slotFile: 'campus-bpr-bpmn.webp',
+      src: '/media/campus-bpr.png',
+      slotFile: 'campus-bpr.png',
       aspectLabel: '4:3',
       alt: {
-        en: 'BPMN 2.0 As-Is and To-Be academic workflow diagram',
-        id: 'Diagram BPMN 2.0 As-Is dan To-Be proses akademik kampus',
+        en: 'Campus Academic Business Process Management report cover',
+        id: 'Sampul laporan Tugas Besar Manajemen Proses Bisnis Akademik',
       },
       hint: {
-        en: 'BPMN 2.0 As-Is / To-Be diagram screenshot',
-        id: 'Screenshot diagram alur BPMN 2.0 As-Is / To-Be',
+        en: 'Campus Academic BPR report',
+        id: 'Laporan Manajemen Proses Bisnis Akademik',
       },
     },
     title: 'Campus Academic BPR',
@@ -1327,16 +1339,16 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'baa-automation',
     category: 'systems',
     media: {
-      src: undefined,
-      slotFile: 'baa-automation.webp',
+      src: '/media/baa-automation.png',
+      slotFile: 'baa-automation.png',
       aspectLabel: '4:3',
       alt: {
-        en: 'BAA Academic Administration automated BPMN 2.0 and DB rule mapping',
-        id: 'Diagram BPMN 2.0 otomasi surat BAA dan pemetaan basis data',
+        en: 'FITE Institut Teknologi Del official emblem for BAA letter automation',
+        id: 'Logo resmi FITE Institut Teknologi Del untuk proyek otomasi surat BAA',
       },
       hint: {
-        en: 'BAA BPMN 2.0 flow, DB schema mapping, or WBS snapshot',
-        id: 'Screenshot BPMN 2.0 surat BAA, pemetaan DB, atau dokumen WBS',
+        en: 'FITE IT Del',
+        id: 'FITE IT Del',
       },
     },
     title: 'BAA Process Improvement',
@@ -1376,8 +1388,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'diskominfo',
     category: 'systems',
     media: {
-      src: undefined,
-      slotFile: 'diskominfo-systems.webp',
+      src: '/media/diskominfo.jpg',
+      slotFile: 'diskominfo.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'Diskominfo GitHub Project sprints and database documentation',
@@ -1429,8 +1441,8 @@ export const PROJECTS: ProjectItem[] = [
     projectKey: 'sawit',
     category: 'systems',
     media: {
-      src: undefined,
-      slotFile: 'sawit-systems.webp',
+      src: '/media/sawit.jpg',
+      slotFile: 'sawit.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'SAWIT capstone GitHub Project management and sprint planning',
@@ -1483,11 +1495,15 @@ export const EDUCATIONS: EducationEntry[] = [
   {
     id: 'edu-del',
     institution: 'Institut Teknologi Del',
+    logo: '/media/logos/it-del.jpg',
     degree: {
-      en: 'Bachelor of Information Systems',
-      id: 'S1 Sistem Informasi',
+      en: 'Undergraduate in Information Systems · GPA 3.49 / 4.00',
+      id: 'Mahasiswa Sistem Informasi · IPK 3,49 / 4,00',
     },
-    period: 'Sep 2024 – Sep 2028 (Expected)',
+    period: {
+      en: 'Batch 2024',
+      id: 'Angkatan 2024',
+    },
     location: 'Laguboti, North Sumatra',
     highlight: {
       en: 'GPA 3.49 / 4.00',
@@ -1497,11 +1513,15 @@ export const EDUCATIONS: EducationEntry[] = [
   {
     id: 'edu-sma',
     institution: 'SMA RK Bintang Timur Pematang Siantar',
+    logo: '/media/logos/bintang-timur.png',
     degree: {
       en: 'High School Diploma — Science',
       id: 'SMA Jurusan IPA',
     },
-    period: 'Jul 2021 – Apr 2024',
+    period: {
+      en: 'Class of 2024',
+      id: 'Lulusan 2024',
+    },
     location: 'Pematangsiantar, North Sumatra',
     highlight: {
       en: 'Science Track',
@@ -1522,16 +1542,16 @@ export const LEADERSHIP_ITEMS: LeadershipEntry[] = [
     roleScope: { en: 'Student Organization', id: 'Organisasi Mahasiswa' },
     tags: ['~140 Candidates', '~80 Members', 'Student Gov Rep'],
     media: {
-      src: undefined,
-      slotFile: 'lead-dec.webp',
+      src: '/media/lead-dec.png',
+      slotFile: 'lead-dec.png',
       aspectLabel: '4:3',
       alt: {
-        en: 'Del English Club leadership session',
-        id: 'Dokumentasi kepemimpinan Del English Club',
+        en: 'Del English Club official emblem',
+        id: 'Logo resmi Del English Club',
       },
       hint: {
-        en: 'Club meeting or recruitment photo (optional)',
-        id: 'Foto kegiatan atau rekrutmen klub (opsional)',
+        en: 'Del English Club',
+        id: 'Del English Club',
       },
     },
     detail: {
@@ -1550,16 +1570,16 @@ export const LEADERSHIP_ITEMS: LeadershipEntry[] = [
     roleScope: { en: 'Institutional Event', id: 'Kepanitiaan Institusi' },
     tags: ['Operational Planning', 'Cross-Functional Teams'],
     media: {
-      src: undefined,
-      slotFile: 'lead-epiphania.webp',
+      src: '/media/lead-epiphania.jpg',
+      slotFile: 'lead-epiphania.jpg',
       aspectLabel: '4:3',
       alt: {
-        en: 'Yayasan Del Epiphania Celebration committee documentation',
-        id: 'Dokumentasi panitia Perayaan Epiphania Yayasan Del',
+        en: 'Yayasan Del official emblem',
+        id: 'Logo resmi Yayasan Del',
       },
       hint: {
-        en: 'Event committee documentation (optional)',
-        id: 'Foto dokumentasi acara yayasan (opsional)',
+        en: 'Yayasan Del',
+        id: 'Yayasan Del',
       },
     },
     detail: {
@@ -1578,16 +1598,16 @@ export const LEADERSHIP_ITEMS: LeadershipEntry[] = [
     roleScope: { en: 'Peer Mentorship', id: 'Pendampingan & Logistik' },
     tags: ['Peer Mentorship', 'Health & Safety', 'Logistics Ops'],
     media: {
-      src: undefined,
-      slotFile: 'lead-mentorship.webp',
+      src: '/media/lead-mentorship.png',
+      slotFile: 'lead-mentorship.png',
       aspectLabel: '4:3',
       alt: {
-        en: 'HIMSI IT Del Freshmen Mentorship Committee documentation',
-        id: 'Dokumentasi Panitia Pendamping Mahasiswa Baru HIMSI IT Del',
+        en: 'HIMSI IT Del official emblem',
+        id: 'Logo resmi Himpunan Mahasiswa Sistem Informasi IT Del',
       },
       hint: {
-        en: 'Mentorship or logistics committee photo (optional)',
-        id: 'Foto kegiatan pendampingan atau panitia (opsional)',
+        en: 'HIMSI IT Del',
+        id: 'HIMSI IT Del',
       },
     },
     detail: {
@@ -1599,59 +1619,115 @@ export const LEADERSHIP_ITEMS: LeadershipEntry[] = [
 
 export const AWARD_ITEMS: AwardEntry[] = [
   {
-    id: 'award-pilmapres',
+    id: 'award-pilmapres-2026',
     title: {
-      en: 'Most Outstanding Student (PILMAPRES)',
-      id: 'Mahasiswa Berprestasi (PILMAPRES)',
+      en: 'Most Outstanding Student (PILMAPRES) 2026',
+      id: 'Mahasiswa Berprestasi (PILMAPRES) 2026',
     },
     issuer: 'Institut Teknologi Del & LLDIKTI Region 1',
-    year: '2025 & 2026',
+    year: '2026',
     category: { en: 'Academic & Leadership', id: 'Akademik & Prestasi' },
-    tags: ['IT Del 2025 & 2026', 'LLDIKTI Region 1'],
+    tags: ['IT Del 2026', 'LLDIKTI Region 1'],
     media: {
-      src: undefined,
-      slotFile: 'award-pilmapres.webp',
+      src: '/media/award-pilmapres.jpg',
+      slotFile: 'award-pilmapres.jpg',
       aspectLabel: '4:3',
       alt: {
-        en: 'PILMAPRES IT Del and LLDIKTI Region 1 award',
-        id: 'Piagam atau foto PILMAPRES IT Del dan LLDIKTI Wilayah 1',
+        en: 'PILMAPRES 2026 LLDIKTI Region 1 North Sumatra certificate',
+        id: 'Sertifikat PILMAPRES 2026 LLDIKTI Wilayah 1 Sumatera Utara',
       },
       hint: {
-        en: 'Award photo or certificate (optional)',
-        id: 'Foto penganugerahan atau piagam PILMAPRES (opsional)',
+        en: 'PILMAPRES 2026 certificate',
+        id: 'Sertifikat PILMAPRES 2026',
       },
     },
     detail: {
-      en: 'Recognized as Most Outstanding Student at Institut Teknologi Del and LLDIKTI Region 1 in both 2025 and 2026.',
-      id: 'Terpilih sebagai Mahasiswa Berprestasi tingkat Institut Teknologi Del dan LLDIKTI Wilayah 1 pada tahun 2025 dan 2026.',
+      en: 'Recognized as Most Outstanding Student representing Institut Teknologi Del at PILMAPRES LLDIKTI Region 1 North Sumatra in 2026.',
+      id: 'Terpilih sebagai Mahasiswa Berprestasi perwakilan Institut Teknologi Del pada PILMAPRES tingkat LLDIKTI Wilayah 1 Sumatera Utara tahun 2026.',
     },
   },
   {
-    id: 'award-gemastik',
+    id: 'award-pilmapres-2025',
     title: {
-      en: 'GEMASTIK Institutional Representative',
-      id: 'Delegasi Institusi GEMASTIK XVIII & XIX',
+      en: 'Most Outstanding Student (PILMAPRES) 2025',
+      id: 'Mahasiswa Berprestasi (PILMAPRES) 2025',
     },
-    issuer: 'GEMASTIK XVIII & XIX (National ICT Competition)',
-    year: '2025 – 2026',
-    category: { en: 'National Competition', id: 'Kompetisi Nasional' },
-    tags: ['ICT Business Plan', 'Software Development'],
+    issuer: 'Institut Teknologi Del & LLDIKTI Region 1',
+    year: '2025',
+    category: { en: 'Academic & Leadership', id: 'Akademik & Prestasi' },
+    tags: ['IT Del 2025', 'LLDIKTI Region 1'],
     media: {
-      src: undefined,
-      slotFile: 'award-gemastik.webp',
+      src: '/media/award-pilmapres-2025.jpg',
+      slotFile: 'award-pilmapres-2025.jpg',
       aspectLabel: '4:3',
       alt: {
-        en: 'GEMASTIK XVIII and XIX institutional representation',
-        id: 'Dokumentasi delegasi GEMASTIK XVIII dan XIX',
+        en: 'PILMAPRES 2025 LLDIKTI Region 1 North Sumatra certificate',
+        id: 'Sertifikat PILMAPRES 2025 LLDIKTI Wilayah 1 Sumatera Utara',
       },
       hint: {
-        en: 'Delegation badge or competition photo (optional)',
-        id: 'Foto tim delegasi atau sertifikat GEMASTIK (opsional)',
+        en: 'PILMAPRES 2025 certificate',
+        id: 'Sertifikat PILMAPRES 2025',
       },
     },
     detail: {
-      en: 'Selected as Institut Teknologi Del institutional representative for GEMASTIK XVIII (ICT Business Plan) and XIX (Software Development).',
-      id: 'Mewakili Institut Teknologi Del sebagai delegasi resmi pada cabang Bisnis TIK (GEMASTIK XVIII) dan Pengembangan Perangkat Lunak (GEMASTIK XIX).',
+      en: 'Recognized as Most Outstanding Student representing Institut Teknologi Del at PILMAPRES LLDIKTI Region 1 North Sumatra in 2025.',
+      id: 'Terpilih sebagai Mahasiswa Berprestasi perwakilan Institut Teknologi Del pada PILMAPRES tingkat LLDIKTI Wilayah 1 Sumatera Utara tahun 2025.',
+    },
+  },
+  {
+    id: 'award-gemastik-xix',
+    title: {
+      en: 'GEMASTIK XIX Institutional Representative',
+      id: 'Delegasi Institusi GEMASTIK XIX',
+    },
+    issuer: 'GEMASTIK XIX (National ICT Competition)',
+    year: '2026',
+    category: { en: 'National Competition', id: 'Kompetisi Nasional' },
+    tags: ['Software Development', '2026'],
+    media: {
+      src: '/media/award-gemastik-xix.png',
+      slotFile: 'award-gemastik-xix.png',
+      aspectLabel: '4:3',
+      alt: {
+        en: 'GEMASTIK XIX 2026 official emblem',
+        id: 'Logo resmi GEMASTIK XIX 2026',
+      },
+      hint: {
+        en: 'GEMASTIK XIX emblem',
+        id: 'Logo GEMASTIK XIX',
+      },
+    },
+    detail: {
+      en: 'Selected as Institut Teknologi Del institutional representative for GEMASTIK XIX in the Software Development division.',
+      id: 'Mewakili Institut Teknologi Del sebagai delegasi resmi pada cabang Pengembangan Perangkat Lunak GEMASTIK XIX.',
+    },
+  },
+  {
+    id: 'award-gemastik-xviii',
+    title: {
+      en: 'GEMASTIK XVIII Institutional Representative',
+      id: 'Delegasi Institusi GEMASTIK XVIII',
+    },
+    issuer: 'GEMASTIK XVIII (National ICT Competition)',
+    year: '2025',
+    category: { en: 'National Competition', id: 'Kompetisi Nasional' },
+    tags: ['ICT Business Plan', '2025'],
+    media: {
+      src: '/media/award-gemastik.jpg',
+      slotFile: 'award-gemastik.jpg',
+      aspectLabel: '4:3',
+      alt: {
+        en: 'GEMASTIK XVIII 2025 official certificate',
+        id: 'Sertifikat resmi GEMASTIK XVIII 2025',
+      },
+      hint: {
+        en: 'GEMASTIK XVIII certificate',
+        id: 'Sertifikat GEMASTIK XVIII',
+      },
+    },
+    detail: {
+      en: 'Selected as Institut Teknologi Del institutional representative for GEMASTIK XVIII in the ICT Business Plan division.',
+      id: 'Mewakili Institut Teknologi Del sebagai delegasi resmi pada cabang Bisnis TIK GEMASTIK XVIII.',
     },
   },
   {
@@ -1665,8 +1741,8 @@ export const AWARD_ITEMS: AwardEntry[] = [
     category: { en: 'Debate Honor', id: 'Penghargaan Debat' },
     tags: ['Adjudication', 'Critical Analysis'],
     media: {
-      src: undefined,
-      slotFile: 'award-debate.webp',
+      src: '/media/award-debate.jpg',
+      slotFile: 'award-debate.jpg',
       aspectLabel: '4:3',
       alt: {
         en: 'Best Adjudicator award at Del Debate Championship',
@@ -1687,6 +1763,7 @@ export const AWARD_ITEMS: AwardEntry[] = [
 export const CERTIFICATIONS: CertificationEntry[] = [
   {
     id: 'cert-dbs',
+    brand: 'dbs-dicoding',
     title: 'Coding Camp 2026 — Full-Stack Web Developer',
     issuer: 'Dicoding & DBS Foundation',
     year: '2026',
@@ -1707,6 +1784,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   },
   {
     id: 'cert-aws',
+    brand: 'aws',
     title: 'AWS AI Academy 2026',
     issuer: 'Dicoding & AWS',
     year: '2026',
@@ -1729,6 +1807,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   },
   {
     id: 'cert-ekraf',
+    brand: 'ekraf-dicoding',
     title: 'Badan Ekraf Digital Talent 2026',
     issuer: 'Dicoding & Kemenekraf RI',
     year: '2026',
@@ -1750,6 +1829,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   },
   {
     id: 'cert-microsoft',
+    brand: 'microsoft',
     title: 'Microsoft Elevate Training Center',
     issuer: 'Dicoding & Microsoft Elevate',
     year: '2026',
@@ -1772,6 +1852,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   },
   {
     id: 'cert-bigdata',
+    brand: 'ibm',
     title: 'Big Data Foundations — Level 2',
     issuer: 'IBM Skills Network',
     year: '2025–2026',
@@ -1793,6 +1874,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   },
   {
     id: 'cert-google-arcade',
+    brand: 'google',
     title: 'Arcade - GEAR',
     issuer: 'Google',
     year: 'Jul 2026',
@@ -1814,6 +1896,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   },
   {
     id: 'cert-cisco-cyber',
+    brand: 'cisco',
     title: 'Junior Cybersecurity Analyst Career Path',
     issuer: 'Cisco Networking Academy',
     year: 'Jul 2026',
@@ -1835,6 +1918,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   },
   {
     id: 'cert-microsoft-markdown',
+    brand: 'microsoft',
     title: 'Communicate effectively on GitHub using Markdown',
     issuer: 'Microsoft Learning',
     year: 'Mar 2026',
@@ -1856,6 +1940,7 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   },
   {
     id: 'cert-ibm-genai',
+    brand: 'ibm',
     title: 'Getting Started with Generative AI',
     issuer: 'IBM',
     year: 'Jan 2026',
