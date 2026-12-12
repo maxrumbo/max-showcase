@@ -17,23 +17,15 @@ import { SITE_META, UI_COPY } from '../data/portfolio';
       aria-label="Open contact form"
     >
       <svg
-        class="envelope-body"
+        class="envelope-back"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <polygon class="envelope-side" points="0,0 50,52 0,100" />
-        <polygon class="envelope-side" points="100,0 50,52 100,100" />
-        <polygon class="envelope-bottom" points="0,100 42,48 58,48 100,100" />
+        <polygon class="envelope-flap-open" points="0,30 50,2 100,30 100,100 0,100" />
       </svg>
 
-      <div class="envelope-flap" aria-hidden="true">
-        <svg viewBox="0 0 100 56" preserveAspectRatio="none">
-          <polygon class="envelope-flap-shape" points="0,0 50,54 100,0" />
-        </svg>
-      </div>
-
-      <div class="contact-cover-inner">
+      <div class="envelope-letter">
         <h2
           class="contact-cover-title"
           data-en="Let’s build together."
@@ -46,6 +38,17 @@ import { SITE_META, UI_COPY } from '../data/portfolio';
           <Icon name="send" size={18} />
         </span>
       </div>
+
+      <svg
+        class="envelope-front"
+        viewBox="0 0 100 70"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <polygon class="envelope-side" points="0,0 50,36 0,70" />
+        <polygon class="envelope-side" points="100,0 50,36 100,70" />
+        <polygon class="envelope-bottom" points="0,70 38,30 62,30 100,70" />
+      </svg>
     </div>
 
     <div class="contact-box" id="contact-box">

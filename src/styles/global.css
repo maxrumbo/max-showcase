@@ -2634,6 +2634,40 @@ html.has-scroll-anim #contact.is-revealed {
   position: relative;
 }
 
+@keyframes envelope-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes envelope-letter-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes envelope-seal-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.14),
+      0 0 0 0 color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+  60% {
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.16),
+      0 0 0 8px transparent;
+  }
+}
+
 .contact-cover {
   grid-area: 1 / 1;
   position: relative;
@@ -2641,29 +2675,19 @@ html.has-scroll-anim #contact.is-revealed {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
-  padding: 2rem 1.5rem;
-  perspective: 1200px;
   cursor: pointer;
   opacity: 1;
   visibility: visible;
-  transform: scale(1);
+  transform: translateY(0);
+  animation: envelope-float 4.2s ease-in-out infinite;
   transition:
-    border-color 240ms var(--ease-out),
-    box-shadow 240ms var(--ease-out),
-    opacity 380ms var(--ease-out) 100ms,
-    transform 380ms var(--ease-out) 100ms,
+    transform 320ms var(--ease-out),
     visibility 0s linear 0s;
 }
 
 .contact-cover:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+  transform: translateY(-4px);
 }
 
 .contact-cover:focus-visible {
@@ -2671,79 +2695,104 @@ html.has-scroll-anim #contact.is-revealed {
   outline-offset: 2px;
 }
 
-.envelope-body {
+.envelope-back {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
   pointer-events: none;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.05));
+  transition:
+    opacity 620ms var(--ease-out),
+    transform 680ms var(--ease-out);
+}
+
+.envelope-flap-open {
+  fill: var(--bg-surface-subtle);
+  stroke: var(--border-subtle);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 280ms var(--ease-out);
+}
+
+.envelope-letter {
+  position: absolute;
+  top: 13%;
+  left: 6.5%;
+  right: 6.5%;
+  bottom: 4%;
+  z-index: 2;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: 0 -2px 18px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: clamp(1.375rem, 3.5vw, 2.5rem) 1.25rem 0;
+  gap: 1rem;
+  transform: translateY(0);
+  animation: envelope-letter-bob 3.2s ease-in-out infinite;
+  transition:
+    transform 360ms var(--ease-out),
+    opacity 460ms var(--ease-out),
+    border-color 260ms var(--ease-out),
+    box-shadow 360ms var(--ease-out);
+}
+
+.contact-cover:hover .envelope-letter {
+  transform: translateY(-16px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+}
+
+.envelope-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 70%;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 -4px 12px rgba(0, 0, 0, 0.05));
+  transition:
+    opacity 620ms var(--ease-out),
+    transform 680ms var(--ease-out);
 }
 
 .envelope-side {
   fill: var(--bg-surface-subtle);
   stroke: var(--border-subtle);
-  stroke-width: 1;
+  stroke-width: 1.25;
   vector-effect: non-scaling-stroke;
+  transition: stroke 280ms var(--ease-out);
 }
 
 .envelope-bottom {
   fill: var(--bg-surface);
-  stroke: var(--border-subtle);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.envelope-flap {
-  position: absolute;
-  inset: 0 0 auto 0;
-  width: 100%;
-  height: 56%;
-  z-index: 2;
-  pointer-events: none;
-  transform-origin: top center;
-  transform: rotateX(0deg);
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.06));
-  transition: transform 420ms var(--ease-out);
-}
-
-.envelope-flap svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.envelope-flap-shape {
-  fill: var(--bg-surface);
   stroke: var(--border-strong);
-  stroke-width: 1;
+  stroke-width: 1.25;
   vector-effect: non-scaling-stroke;
+  transition: stroke 280ms var(--ease-out);
 }
 
-.contact-cover:hover .envelope-flap {
-  transform: rotateX(-16deg);
+.contact-cover:hover .envelope-flap-open,
+.contact-cover:hover .envelope-side {
+  stroke: var(--border-strong);
 }
 
-.contact-section.is-open .envelope-flap {
-  transform: rotateX(-155deg);
-}
-
-.contact-cover-inner {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 1.125rem;
-  transform: translateY(-6%);
+.contact-cover:hover .envelope-bottom {
+  stroke: var(--accent);
 }
 
 .contact-cover-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 4.2vw, 2.5rem);
+  font-size: clamp(1.375rem, 4vw, 2.375rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.015em;
@@ -2752,36 +2801,50 @@ html.has-scroll-anim #contact.is-revealed {
 }
 
 .contact-cover-icon-btn {
-  width: 3.125rem;
-  height: 3.125rem;
+  width: 2.875rem;
+  height: 2.875rem;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
-  border: 2px solid var(--bg-surface);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  animation: envelope-seal-pulse 2.8s ease-out infinite;
   transition:
-    transform 240ms var(--ease-out),
-    background-color 240ms var(--ease-out);
+    transform 260ms var(--ease-out),
+    background-color 260ms var(--ease-out),
+    color 260ms var(--ease-out);
 }
 
 .contact-cover:hover .contact-cover-icon-btn {
-  transform: scale(1.08);
+  transform: scale(1.14) rotate(8deg);
   background-color: var(--accent);
   color: #ffffff;
 }
 
 .contact-section.is-open .contact-cover {
-  opacity: 0;
+  animation: none;
   visibility: hidden;
   pointer-events: none;
-  transform: scale(0.99);
+  transition: visibility 0s linear 680ms;
+}
+
+.contact-section.is-open .envelope-letter {
+  animation: none;
+  opacity: 0;
+  transform: translateY(-28px);
   transition:
-    opacity 360ms var(--ease-out) 120ms,
-    transform 360ms var(--ease-out) 120ms,
-    visibility 0s linear 480ms;
+    transform 520ms var(--ease-out),
+    opacity 460ms var(--ease-out);
+}
+
+.contact-section.is-open .envelope-back,
+.contact-section.is-open .envelope-front {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 620ms var(--ease-out) 60ms,
+    transform 680ms var(--ease-out) 60ms;
 }
 
 .contact-header-row {
@@ -2811,11 +2874,11 @@ html.has-scroll-anim #contact.is-revealed {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(8px);
+  transform: translateY(10px);
   transition:
-    opacity 320ms var(--ease-out),
-    transform 320ms var(--ease-out),
-    visibility 0s linear 320ms;
+    opacity 360ms var(--ease-out),
+    transform 360ms var(--ease-out),
+    visibility 0s linear 360ms;
 }
 
 .contact-section.is-open .contact-box {
@@ -2824,8 +2887,8 @@ html.has-scroll-anim #contact.is-revealed {
   pointer-events: auto;
   transform: translateY(0);
   transition:
-    opacity 440ms var(--ease-out) 120ms,
-    transform 440ms var(--ease-out) 120ms,
+    opacity 620ms var(--ease-out) 260ms,
+    transform 620ms var(--ease-out) 260ms,
     visibility 0s linear 0s;
 }
 
