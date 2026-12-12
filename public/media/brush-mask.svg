@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <!-- Wide solid core so less of the portrait is covered -->
+  <path
+    d="M28 48 C88 26, 236 22, 356 36 C374 38, 382 52, 376 74 C368 106, 384 128, 386 154 C388 182, 376 206, 376 234 C376 264, 388 292, 374 320 C362 344, 352 360, 334 368 C272 384, 128 382, 50 364 C32 360, 22 338, 28 312 C34 286, 14 260, 16 230 C18 200, 30 176, 24 146 C18 114, 12 68, 28 48 Z"
+    fill="#000"
+  />
+  <!-- Upper horizontal sweeping stroke -->
+  <path
+    d="M14 66 C82 40, 240 28, 368 38 C384 40, 392 48, 382 56 C358 68, 268 72, 134 80 C56 84, 24 84, 12 76 C6 73, 8 69, 14 66 Z"
+    fill="#000"
+  />
+  <!-- Diagonal dry-brush mid sweep -->
+  <path
+    d="M6 158 C68 134, 260 116, 382 126 C396 128, 398 138, 384 144 C344 160, 198 172, 46 182 C16 184, 2 176, 4 166 Z"
+    fill="#000"
+  />
+  <!-- Lower-mid thick brush sweep -->
+  <path
+    d="M10 256 C76 234, 260 220, 382 236 C396 238, 394 250, 378 258 C328 280, 152 288, 36 282 C14 280, 4 264, 10 256 Z"
+    fill="#000"
+  />
+  <!-- Bottom finishing stroke -->
+  <path
+    d="M26 346 C104 324, 268 320, 364 334 C380 337, 378 350, 358 358 C292 384, 120 388, 40 370 C24 366, 16 352, 26 346 Z"
+    fill="#000"
+  />
+  <!-- Fine edge bristle streaks -->
+  <path d="M4 114 C32 106, 66 106, 86 110 C64 118, 26 122, 4 118 Z" fill="#000" fill-opacity="0.88" />
+  <path d="M2 206 C36 198, 72 198, 92 202 C68 210, 26 214, 2 210 Z" fill="#000" fill-opacity="0.84" />
+  <path d="M12 310 C46 302, 82 302, 104 306 C78 314, 38 318, 12 314 Z" fill="#000" fill-opacity="0.8" />
+  <path d="M320 92 C352 86, 384 86, 398 92 C378 100, 342 102, 320 98 Z" fill="#000" fill-opacity="0.86" />
+  <path d="M324 190 C354 184, 384 186, 398 192 C378 200, 344 200, 324 196 Z" fill="#000" fill-opacity="0.88" />
+  <path d="M316 296 C350 288, 380 290, 394 296 C372 304, 338 306, 316 302 Z" fill="#000" fill-opacity="0.82" />
+  <!-- Top vertical bristle crown -->
+  <path d="M84 26 C140 12, 232 10, 310 24 C270 36, 140 40, 84 26 Z" fill="#000" fill-opacity="0.88" />
+  <!-- Bottom vertical bristle tail -->
+  <path d="M98 378 C158 392, 246 392, 300 378 C252 366, 144 364, 98 378 Z" fill="#000" fill-opacity="0.85" />
+  <!-- Subtle paint droplets -->
+  <circle cx="386" cy="46" r="3.5" fill="#000" fill-opacity="0.72" />
+  <circle cx="392" cy="116" r="2.8" fill="#000" fill-opacity="0.6" />
+  <circle cx="14" cy="48" r="3" fill="#000" fill-opacity="0.65" />
+  <circle cx="22" cy="368" r="2.8" fill="#000" fill-opacity="0.6" />
+</svg>

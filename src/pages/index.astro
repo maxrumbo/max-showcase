@@ -245,12 +245,24 @@ const contactMessages = JSON.stringify({
 
       setupLocalTabs('[data-tablist="discipline"]', 'data-cap-tab', 'data-cap-panel');
 
+      const applyStagger = (panel) => {
+        if (!panel) return;
+        const items = Array.from(
+          panel.querySelectorAll('.exp-entry:not([hidden]), .spotlight-item:not([hidden]), .visual-tile:not([hidden]), .work-card:not([hidden])')
+        );
+        items.forEach((item, idx) => {
+          item.style.setProperty('--stagger-delay', `${Math.min(idx * 45, 225)}ms`);
+        });
+      };
+
       // Nested Main Hub Tabs with URL sync (?tab=...)
       const setMainTab = (tabId, pushUrl = true, focusTab = false) => {
-        const nextTab = VALID_TABS.has(tabId) ? tabId : 'projects';
+        const nextTab = VALID_TABS.has(tabId) ? tabId : 'work';
 
         document.querySelectorAll('[data-main-panel]').forEach((panel) => {
-          panel.hidden = panel.getAttribute('data-main-panel') !== nextTab;
+          const isMatch = panel.getAttribute('data-main-panel') === nextTab;
+          panel.hidden = !isMatch;
+          if (isMatch) applyStagger(panel);
         });
 
         const tabs = Array.from(document.querySelectorAll('[data-main-tab]'));
@@ -266,7 +278,7 @@ const contactMessages = JSON.stringify({
 
         if (pushUrl) {
           const url = new URL(window.location.href);
-          if (nextTab === 'projects') {
+          if (nextTab === 'work') {
             url.searchParams.delete('tab');
           } else {
             url.searchParams.set('tab', nextTab);
@@ -278,7 +290,7 @@ const contactMessages = JSON.stringify({
       const mainTabButtons = Array.from(document.querySelectorAll('[data-main-tab]'));
       mainTabButtons.forEach((tab, idx) => {
         tab.addEventListener('click', () => {
-          setMainTab(tab.getAttribute('data-main-tab') || 'projects', true, false);
+          setMainTab(tab.getAttribute('data-main-tab') || 'work', true, false);
         });
         tab.addEventListener('keydown', (e) => {
           let nextIdx = idx;
@@ -291,12 +303,12 @@ const contactMessages = JSON.stringify({
 
           e.preventDefault();
           const target = mainTabButtons[nextIdx];
-          setMainTab(target.getAttribute('data-main-tab') || 'projects', true, true);
+          setMainTab(target.getAttribute('data-main-tab') || 'work', true, true);
         });
       });
 
       window.addEventListener('popstate', () => {
-        const tabParam = new URLSearchParams(window.location.search).get('tab') || 'projects';
+        const tabParam = new URLSearchParams(window.location.search).get('tab') || 'work';
         setMainTab(tabParam, false, false);
       });
 
@@ -304,7 +316,7 @@ const contactMessages = JSON.stringify({
       const PAGE_SIZE = 6;
       const filterButtons = Array.from(document.querySelectorAll('[data-work-filter]'));
       const workCards = Array.from(document.querySelectorAll('.work-card'));
-      let activeProjectCategory = 'software';
+      let activeProjectCategory = 'all';
       const pageState = {
         work: 1,
         projects: 1,
@@ -338,7 +350,7 @@ const contactMessages = JSON.stringify({
         let activeCards = [];
         if (panelId === 'projects') {
           workCards.forEach((card) => {
-            if (card.dataset.workCategory === activeProjectCategory) {
+            if (activeProjectCategory === 'all' || card.dataset.workCategory === activeProjectCategory) {
               activeCards.push(card);
             } else {
               card.hidden = true;
@@ -358,8 +370,21 @@ const contactMessages = JSON.stringify({
         const end = start + pageSize;
 
         activeCards.forEach((card, idx) => {
-          card.hidden = idx < start || idx >= end;
+          const isHidden = idx < start || idx >= end;
+          card.hidden = isHidden;
+          if (!isHidden) {
+            card.style.setProperty('--stagger-delay', `${Math.min((idx - start) * 35, 175)}ms`);
+          }
         });
+
+        if (panelId === 'projects') {
+          const projectsGrid = panel.querySelector('.projects-grid');
+          if (projectsGrid) {
+            projectsGrid.classList.remove('is-filtering');
+            void projectsGrid.offsetWidth;
+            projectsGrid.classList.add('is-filtering');
+          }
+        }
 
         if (totalPages <= 1) {
           nav.hidden = true;
@@ -570,26 +595,15 @@ const contactMessages = JSON.stringify({
 
           if (modalTitle) modalTitle.textContent = cert.title;
           if (modalMeta) modalMeta.textContent = `${cert.issuer} — ${cert.year}`;
-          if (cert.media?.src) {
-            renderModalMedia(cert.media);
-          } else if (modalMedia) {
+          const certTile = document.querySelector(`[data-open-modal="cert:${cert.id}"]`);
+          const certLogo = certTile?.querySelector('.cert-logo-canvas');
+          if (certLogo && modalMedia) {
             modalMedia.replaceChildren();
-            const slot = document.createElement('div');
-            slot.className = 'media-slot';
-            const card = document.createElement('div');
-            card.className = 'media-cert-thumb';
-            const badge = document.createElement('div');
-            badge.className = 'media-cert-badge';
-            badge.textContent = 'CERT';
-            const issuerEl = document.createElement('span');
-            issuerEl.className = 'media-cert-issuer';
-            issuerEl.textContent = cert.issuer;
-            const yearEl = document.createElement('span');
-            yearEl.className = 'media-cert-year tabular';
-            yearEl.textContent = cert.year;
-            card.append(badge, issuerEl, yearEl);
-            slot.appendChild(card);
-            modalMedia.appendChild(slot);
+            const clone = certLogo.cloneNode(true);
+            clone.classList.add('cert-logo-canvas--modal');
+            modalMedia.appendChild(clone);
+          } else if (modalMedia) {
+            renderModalMedia(cert.media);
           }
           if (modalContext) {
             const credSuffix = cert.credentialId
@@ -697,7 +711,7 @@ const contactMessages = JSON.stringify({
       }
 
       // Initialize nested tab & language
-      const initialTab = new URLSearchParams(window.location.search).get('tab') || 'projects';
+      const initialTab = new URLSearchParams(window.location.search).get('tab') || 'work';
       setMainTab(initialTab, false, false);
       applyLanguage(currentLang, false);
 
@@ -897,7 +911,57 @@ const contactMessages = JSON.stringify({
         });
       }
 
-      // Hero Scroll Cue: hide when scrolled down or clicked, reappear when scrolled back to top
+      // Smooth Relaxed Autoscroll (easeInOutCubic) & Hero Scroll Cue
+      let scrollAnimFrame = 0;
+      const cancelSmoothScroll = () => {
+        if (scrollAnimFrame) {
+          window.cancelAnimationFrame(scrollAnimFrame);
+          scrollAnimFrame = 0;
+        }
+      };
+      window.addEventListener('wheel', cancelSmoothScroll, { passive: true });
+      window.addEventListener('touchstart', cancelSmoothScroll, { passive: true });
+
+      const smoothScrollToTarget = (selector, duration = 850) => {
+        const target = document.querySelector(selector);
+        if (!target) return false;
+        cancelSmoothScroll();
+        const headerOffset = selector === '#top' ? 0 : 72;
+        const startY = window.scrollY;
+        const targetTop = target.getBoundingClientRect().top + startY - headerOffset;
+        const endY = Math.max(0, targetTop);
+        const distance = endY - startY;
+        if (Math.abs(distance) < 4) return true;
+
+        const easeInOutCubic = (t) =>
+          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const startTime = performance.now();
+        const step = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          const nextY = startY + distance * easeInOutCubic(progress);
+          window.scrollTo({ top: nextY, behavior: 'instant' });
+          if (progress < 1) {
+            scrollAnimFrame = window.requestAnimationFrame(step);
+          } else {
+            scrollAnimFrame = 0;
+          }
+        };
+        scrollAnimFrame = window.requestAnimationFrame(step);
+        return true;
+      };
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          if (smoothScrollToTarget(href, 850)) {
+            e.preventDefault();
+            window.history.replaceState(null, '', href === '#top' ? window.location.pathname + window.location.search : href);
+          }
+        });
+      });
+
       const scrollWrap = document.getElementById('hero-scroll-wrap');
       const scrollBtn = scrollWrap?.querySelector('.hero-scroll-btn');
       if (scrollWrap) {
@@ -916,11 +980,40 @@ const contactMessages = JSON.stringify({
           window.clearTimeout(clickGuardTimer);
           clickGuardTimer = window.setTimeout(() => {
             scrollingFromClick = false;
-          }, 900);
+          }, 950);
           scrollWrap.classList.add('is-dismissed');
         });
         window.addEventListener('scroll', syncScrollCue, { passive: true });
         syncScrollCue();
+      }
+
+      // Section Reveal on Scroll (triggers when section enters viewport)
+      const revealTargets = Array.from(
+        document.querySelectorAll('#showcase-hub, #skills, #contact')
+      );
+      if ('IntersectionObserver' in window && revealTargets.length) {
+        document.documentElement.classList.add('has-scroll-anim');
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
+        );
+        window.requestAnimationFrame(() => {
+          revealTargets.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.75) {
+              el.classList.add('is-revealed');
+            } else {
+              io.observe(el);
+            }
+          });
+        });
       }
     })();
   </script>

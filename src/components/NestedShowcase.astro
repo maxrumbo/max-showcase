@@ -22,23 +22,23 @@ const mainTabs = [
 
 const projectFilters = [
   {
+    id: 'all',
+    icon: 'layers',
+    label: UI_COPY.nested.projects.filters.all,
+  },
+  {
     id: 'software',
     icon: 'code',
     label: UI_COPY.nested.projects.filters.software,
   },
   {
-    id: 'ai-ml',
+    id: 'ai-data',
     icon: 'cpu',
-    label: UI_COPY.nested.projects.filters.aiMl,
-  },
-  {
-    id: 'data',
-    icon: 'database',
-    label: UI_COPY.nested.projects.filters.data,
+    label: UI_COPY.nested.projects.filters.aiData,
   },
   {
     id: 'systems',
-    icon: 'layers',
+    icon: 'workflow',
     label: UI_COPY.nested.projects.filters.systems,
   },
 ] as const;
@@ -46,14 +46,12 @@ const projectFilters = [
 const PAGE_SIZE = 6;
 const CERTIFICATIONS_PAGE_SIZE = 9;
 
-const initialSoftwareProjects = PROJECTS.filter((p) => p.category === 'software');
-
 const priorityProjectIds = new Set(
-  initialSoftwareProjects.slice(0, 2).map((p) => p.id)
+  PROJECTS.slice(0, 2).map((p) => p.id)
 );
 
 const initialVisibleProjectIds = new Set(
-  initialSoftwareProjects.slice(0, PAGE_SIZE).map((p) => p.id)
+  PROJECTS.slice(0, PAGE_SIZE).map((p) => p.id)
 );
 ---
 
@@ -74,7 +72,7 @@ const initialVisibleProjectIds = new Set(
             id={`main-tab-${tab.id}`}
             class="segmented-btn"
             role="tab"
-            aria-selected={tab.id === 'projects' ? 'true' : 'false'}
+            aria-selected={tab.id === 'work' ? 'true' : 'false'}
             data-main-tab={tab.id}
           >
             <Icon name={tab.icon} size={15} />
@@ -92,6 +90,7 @@ const initialVisibleProjectIds = new Set(
     role="tabpanel"
     aria-labelledby="main-tab-projects"
     data-main-panel="projects"
+    hidden
   >
     <div class="subbar">
       <div
@@ -137,16 +136,10 @@ const initialVisibleProjectIds = new Set(
                 hintEn={project.media.hint.en}
                 hintId={project.media.hint.id}
                 priority={priorityProjectIds.has(project.id)}
+                tileOverlay={true}
               />
-            </div>
-
-            <div class="module-card-body">
-              <div>
-                <div class="card-top-row">
-                  <span class="card-period tabular">{project.period}</span>
-                </div>
-
-                <h2 class="card-title">
+              <div class="visual-tile-overlay">
+                <h2 class="visual-tile-title">
                   <button
                     type="button"
                     class="work-title-btn"
@@ -155,17 +148,11 @@ const initialVisibleProjectIds = new Set(
                     {project.title}
                   </button>
                 </h2>
-
-                <p
-                  class="card-sub"
-                  data-en={project.subtitle.en}
-                  data-id={project.subtitle.id}
-                >
-                  {project.subtitle.en}
-                </p>
               </div>
+            </div>
 
-              <div class="card-footer">
+            <div class="module-card-body module-card-body--compact">
+              <div class="card-footer card-footer--flush">
                 <div class="chip-row">
                   {project.stack.slice(0, 3).map((tech) => (
                     <span class="chip chip--icon">
@@ -198,92 +185,130 @@ const initialVisibleProjectIds = new Set(
       class="pagination-bar"
       data-pagination="projects"
       aria-label="Projects pagination"
-      hidden={initialSoftwareProjects.length <= PAGE_SIZE}
+      hidden={PROJECTS.length <= PAGE_SIZE}
     />
   </div>
 
-  <!-- Nested Panel 2: Work Experience (Minimal Vertical Timeline) -->
+  <!-- Nested Panel 2: Professional Experience (LinkedIn-inspired List + Grouped Roles) -->
   <div
     role="tabpanel"
     aria-labelledby="main-tab-work"
     data-main-panel="work"
-    hidden
   >
-    <div class="timeline-list">
+    <div class="exp-list">
       {
         EXPERIENCES.map((exp, idx) => (
           <article
-            class={idx === 0 ? 'timeline-item timeline-item--current' : 'timeline-item'}
+            class="exp-entry"
             data-page-item
             hidden={idx >= PAGE_SIZE}
           >
-            <span class="timeline-dot" aria-hidden="true" />
+            <div class="exp-logo-box" aria-hidden="true">
+              <img src={exp.logo} alt="" width="48" height="48" loading="eager" />
+            </div>
 
-            <div class="timeline-layout">
-              <div class="timeline-main">
-                <div class="row-meta">
-                  <span class="card-period tabular">{exp.period}</span>
-                  <span class="meta-sep" aria-hidden="true">·</span>
-                  <span class="card-period">{exp.location}</span>
-                </div>
+            <div class="exp-content">
+              <h2
+                class="row-title"
+                data-en={exp.title.en}
+                data-id={exp.title.id}
+              >
+                {exp.title.en}
+              </h2>
 
-                <h2
-                  class="row-title"
-                  data-en={exp.title.en}
-                  data-id={exp.title.id}
-                >
-                  {exp.title.en}
-                </h2>
+              <p class="row-org">{exp.organization}</p>
 
-                <p class="row-org">{exp.organization}</p>
+              <p class="exp-meta">
+                {!exp.roles && (
+                  <>
+                    <span class="card-period tabular">{exp.period}</span>
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                  </>
+                )}
+                <span class="card-period">{exp.location}</span>
+              </p>
 
-                <details class="card-details row-details">
-                  <summary>
-                    <span
-                      data-en={UI_COPY.nested.work.detailsToggle.en}
-                      data-id={UI_COPY.nested.work.detailsToggle.id}
-                    >
-                      {UI_COPY.nested.work.detailsToggle.en}
-                    </span>
-                    <Icon name="chevron-down" size={15} class="details-chevron" />
-                  </summary>
-                  <ul class="card-bullets">
-                    {exp.bullets.en.map((bullet, bIdx) => (
-                      <li data-en={bullet} data-id={exp.bullets.id[bIdx]}>
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-
-                <div class="row-footer">
-                  <div class="chip-row">
-                    {exp.tags.map((tag) => (
-                      <span class="chip chip--icon">
-                        <TechIcon label={tag} size={12} />
-                        <span>{tag}</span>
-                      </span>
-                    ))}
-                  </div>
-
-                  {exp.link && (
-                    <a
-                      class="card-ext-link"
-                      href={exp.link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Icon name="globe" size={14} />
+              {!exp.roles ? (
+                <>
+                  <details class="card-details row-details">
+                    <summary>
                       <span
-                        data-en={exp.link.label.en}
-                        data-id={exp.link.label.id}
+                        data-en={UI_COPY.nested.work.detailsToggle.en}
+                        data-id={UI_COPY.nested.work.detailsToggle.id}
                       >
-                        {exp.link.label.en}
+                        {UI_COPY.nested.work.detailsToggle.en}
                       </span>
-                    </a>
-                  )}
+                      <Icon name="chevron-down" size={15} class="details-chevron" />
+                    </summary>
+                    <ul class="card-bullets">
+                      {exp.bullets.en.map((bullet, bIdx) => (
+                        <li data-en={bullet} data-id={exp.bullets.id[bIdx]}>
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+
+                  <div class="row-footer">
+                    <div class="chip-row">
+                      {exp.tags.map((tag) => (
+                        <span class="chip chip--icon">
+                          <TechIcon label={tag} size={12} />
+                          <span>{tag}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div class="exp-subroles">
+                  {exp.roles.map((sub) => (
+                    <div class="exp-subrole">
+                      <span class="exp-subrole-dot" aria-hidden="true" />
+                      <div class="exp-subrole-body">
+                        <h3
+                          class="exp-subrole-title"
+                          data-en={sub.title.en}
+                          data-id={sub.title.id}
+                        >
+                          {sub.title.en}
+                        </h3>
+                        <p class="card-period tabular">{sub.period}</p>
+
+                        <details class="card-details row-details">
+                          <summary>
+                            <span
+                              data-en={UI_COPY.nested.work.detailsToggle.en}
+                              data-id={UI_COPY.nested.work.detailsToggle.id}
+                            >
+                              {UI_COPY.nested.work.detailsToggle.en}
+                            </span>
+                            <Icon name="chevron-down" size={15} class="details-chevron" />
+                          </summary>
+                          <ul class="card-bullets">
+                            {sub.bullets.en.map((bullet, bIdx) => (
+                              <li data-en={bullet} data-id={sub.bullets.id[bIdx]}>
+                                {bullet}
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+
+                        <div class="row-footer">
+                          <div class="chip-row">
+                            {sub.tags.map((tag) => (
+                              <span class="chip chip--icon">
+                                <TechIcon label={tag} size={12} />
+                                <span>{tag}</span>
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
+              )}
             </div>
           </article>
         ))
@@ -293,7 +318,7 @@ const initialVisibleProjectIds = new Set(
     <nav
       class="pagination-bar"
       data-pagination="work"
-      aria-label="Work pagination"
+      aria-label="Professional Experience pagination"
       hidden={EXPERIENCES.length <= PAGE_SIZE}
     />
   </div>

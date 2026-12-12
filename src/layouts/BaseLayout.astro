@@ -1,4 +1,10 @@
 ---
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/500.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -19,7 +25,7 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" id="theme-color-meta" content="#f6f6f4" />
+    <meta name="theme-color" id="theme-color-meta" content="#f4f4f4" />
     <script is:inline>
       try {
         var meta = document.querySelector('meta[name="color-scheme"]');
@@ -33,7 +39,7 @@ const {
             storedScheme === 'dark' ||
             (storedScheme !== 'light' &&
               window.matchMedia('(prefers-color-scheme: dark)').matches);
-          themeMeta.content = isDark ? '#101113' : '#f6f6f4';
+          themeMeta.content = isDark ? '#161719' : '#f4f4f4';
         }
         var storedLang = localStorage.getItem('lang');
         if (storedLang === 'id' || storedLang === 'en') {
@@ -43,13 +49,15 @@ const {
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/media/portrait.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/media/portrait.jpg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-    />
   </head>
   <body>
     <slot />

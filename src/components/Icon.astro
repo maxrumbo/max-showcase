@@ -1,5 +1,6 @@
 ---
 import {
+  ArrowDown,
   ArrowUpRight,
   Award,
   BadgeCheck,
@@ -34,6 +35,7 @@ interface Props {
   name:
     | 'sun'
     | 'moon'
+    | 'arrow-down'
     | 'arrow-up-right'
     | 'close'
     | 'mail'
@@ -74,6 +76,7 @@ const { name, size = 16, class: className = '' } = Astro.props;
 const lucideMap: Record<string, string> = {
   sun: Sun,
   moon: Moon,
+  'arrow-down': ArrowDown,
   'arrow-up-right': ArrowUpRight,
   close: X,
   mail: Mail,

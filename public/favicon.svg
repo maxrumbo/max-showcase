@@ -1,17 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" fill="none">
   <style>
-    rect { fill: #141413; }
-    .prism-left { fill: #F6F6F4; }
-    .prism-right { fill: #7AA2F7; }
+    .m-mark { fill: #1e2126; }
     @media (prefers-color-scheme: dark) {
-      rect { fill: #17191D; stroke: #2E323B; }
-      .prism-left { fill: #F2F2F0; }
-      .prism-right { fill: #7AA2F7; }
+      .m-mark { fill: #e4e6e8; }
     }
   </style>
-  <rect x="1" y="1" width="30" height="30" rx="8" stroke-width="1.25" />
-  <g transform="translate(4 4) scale(0.75)">
-    <path class="prism-left" d="M2 26V6H8.2L15.2 16.3V24.3L8.2 14V26H2Z" />
-    <path class="prism-right" d="M30 26V6H23.8L16.8 16.3V24.3L23.8 14V26H30Z" />
-  </g>
+  <defs>
+    <linearGradient id="ms-fav-grad" x1="56" y1="56" x2="76" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c1d15" />
+      <stop offset="65%" stop-color="#a82f25" />
+      <stop offset="100%" stop-color="#b8372c" />
+    </linearGradient>
+  </defs>
+  <path d="M55 62 L71 53 L88 63 L88 77 L75 69 L75 74 L55 62 Z" fill="url(#ms-fav-grad)" />
+  <path d="M88 63 L88 77 L49 100 L49 86 L74 71 Z" fill="#b8372c" />
+  <path d="M27 39 L49 52 L88 29 L88 43 L49 66 L27 53 Z" fill="#b8372c" />
+  <path class="m-mark" d="M12 10 L49 31 L88 9 L88 23 L49 45 L22 30 L22 85 L12 79 Z" />
 </svg>

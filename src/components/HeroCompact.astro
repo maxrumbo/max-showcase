@@ -11,20 +11,23 @@ import {
 
 <section class="hero-compact" id="top">
   <div class="hero-top-grid">
-    <div
-      class="hero-portrait-frame"
-      title={`public/media/${HERO_PORTRAIT.slotFile}`}
-    >
-      <MediaSlot
-        src={HERO_PORTRAIT.src}
-        slotFile={HERO_PORTRAIT.slotFile}
-        aspectLabel={HERO_PORTRAIT.aspectLabel}
-        altEn={HERO_PORTRAIT.alt.en}
-        altId={HERO_PORTRAIT.alt.id}
-        hintEn={HERO_PORTRAIT.hint.en}
-        hintId={HERO_PORTRAIT.hint.id}
-        priority={true}
-      />
+    <div class="hero-portrait-stage">
+      <div class="hero-portrait-brush-accent" aria-hidden="true"></div>
+      <div
+        class="hero-portrait-frame"
+        title={`public/media/${HERO_PORTRAIT.slotFile}`}
+      >
+        <MediaSlot
+          src={HERO_PORTRAIT.src}
+          slotFile={HERO_PORTRAIT.slotFile}
+          aspectLabel={HERO_PORTRAIT.aspectLabel}
+          altEn={HERO_PORTRAIT.alt.en}
+          altId={HERO_PORTRAIT.alt.id}
+          hintEn={HERO_PORTRAIT.hint.en}
+          hintId={HERO_PORTRAIT.hint.id}
+          priority={true}
+        />
+      </div>
     </div>
 
     <div class="hero-identity">
@@ -91,50 +94,81 @@ import {
       data-aria-en="Scroll to showcase"
       data-aria-id="Gulir ke showcase"
       aria-label="Scroll to showcase"
+      translate="no"
     >
-      <span data-en="Explore showcase" data-id="Jelajahi showcase">Explore showcase</span>
-      <Icon name="chevron-down" size={16} />
+      <span class="hero-scroll-wordmark" aria-hidden="true">
+        <span>SCR</span>
+        <svg class="hero-scroll-glyph" viewBox="0 0 24 24" fill="none">
+          <path
+            class="hero-scroll-arc-top"
+            d="M3.5 5.5 C6 11.2, 18 11.2, 20.5 5.5"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linecap="butt"
+          />
+          <path
+            class="hero-scroll-arc-bottom"
+            d="M3.5 18.5 C6 12.8, 18 12.8, 20.5 18.5"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linecap="butt"
+          />
+        </svg>
+        <span>LL</span>
+      </span>
     </a>
   </div>
 
-  <div
-    class="edu-strip"
-    role="region"
-    data-aria-en={UI_COPY.nested.tabs.education.en}
-    data-aria-id={UI_COPY.nested.tabs.education.id}
-    aria-label={UI_COPY.nested.tabs.education.en}
-  >
-    {
-      EDUCATIONS.map((edu) => (
-        <div class="edu-strip-item">
-          <span class="edu-strip-icon" aria-hidden="true">
-            {edu.logo ? (
-              <img src={edu.logo} alt="" width="40" height="40" loading="eager" />
-            ) : (
-              <Icon name="education" size={15} />
-            )}
-          </span>
-          <div class="edu-strip-text">
-            <div class="edu-strip-top">
-              <strong class="edu-strip-school" translate="no">{edu.institution}</strong>
-              <span
-                class="edu-strip-period tabular"
-                data-en={edu.period.en}
-                data-id={edu.period.id}
+  <div class="edu-block">
+    <div class="edu-divider" aria-hidden="true">
+      <span
+        class="edu-divider-label"
+        data-en={UI_COPY.nested.tabs.education.en}
+        data-id={UI_COPY.nested.tabs.education.id}
+      >
+        {UI_COPY.nested.tabs.education.en}
+      </span>
+    </div>
+
+    <div
+      class="edu-strip"
+      role="region"
+      data-aria-en={UI_COPY.nested.tabs.education.en}
+      data-aria-id={UI_COPY.nested.tabs.education.id}
+      aria-label={UI_COPY.nested.tabs.education.en}
+    >
+      {
+        EDUCATIONS.map((edu) => (
+          <div class="edu-strip-item">
+            <span class="edu-strip-icon" aria-hidden="true">
+              {edu.logo ? (
+                <img src={edu.logo} alt="" width="40" height="40" loading="eager" />
+              ) : (
+                <Icon name="education" size={15} />
+              )}
+            </span>
+            <div class="edu-strip-text">
+              <div class="edu-strip-top">
+                <strong class="edu-strip-school" translate="no">{edu.institution}</strong>
+                <span
+                  class="edu-strip-period tabular"
+                  data-en={edu.period.en}
+                  data-id={edu.period.id}
+                >
+                  {edu.period.en}
+                </span>
+              </div>
+              <p
+                class="edu-strip-degree"
+                data-en={edu.degree.en}
+                data-id={edu.degree.id}
               >
-                {edu.period.en}
-              </span>
+                {edu.degree.en}
+              </p>
             </div>
-            <p
-              class="edu-strip-degree"
-              data-en={edu.degree.en}
-              data-id={edu.degree.id}
-            >
-              {edu.degree.en}
-            </p>
           </div>
-        </div>
-      ))
-    }
+        ))
+      }
+    </div>
   </div>
 </section>
