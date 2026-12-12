@@ -207,6 +207,13 @@ const contactMessages = JSON.stringify({
       });
 
       // Hero Stack Tabs
+      const scrollTabIntoBar = (tab) => {
+        const bar = tab?.closest('.segmented');
+        if (!bar) return;
+        const left = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+        bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      };
+
       const setupLocalTabs = (tablistSelector, tabAttr, panelAttr) => {
         const list = document.querySelector(tablistSelector);
         if (!list) return;
@@ -222,7 +229,7 @@ const contactMessages = JSON.stringify({
           document.querySelectorAll(`[${panelAttr}]`).forEach((panel) => {
             panel.hidden = panel.getAttribute(panelAttr) !== targetId;
           });
-          targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          scrollTabIntoBar(targetTab);
           if (shouldFocus) targetTab.focus();
         };
 
@@ -271,7 +278,7 @@ const contactMessages = JSON.stringify({
           tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
           tab.setAttribute('tabindex', isSelected ? '0' : '-1');
           if (isSelected) {
-            tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            if (pushUrl || focusTab) scrollTabIntoBar(tab);
             if (focusTab) tab.focus();
           }
         });
@@ -312,8 +319,15 @@ const contactMessages = JSON.stringify({
         setMainTab(tabParam, false, false);
       });
 
-      // Projects Category Filter & Generic Pagination (Max 6 items per view)
-      const PAGE_SIZE = 6;
+      // Projects Category Filter & Responsive Pagination
+      // Mobile: 5 per section (10 for 2-column Certifications); Desktop: 6 (9 for 3-column Certifications)
+      const mobilePaginationQuery = window.matchMedia('(max-width: 47.99rem)');
+      const getPageSize = (panelId) => {
+        if (mobilePaginationQuery.matches) {
+          return panelId === 'certifications' ? 10 : 5;
+        }
+        return panelId === 'certifications' ? 9 : 6;
+      };
       const filterButtons = Array.from(document.querySelectorAll('[data-work-filter]'));
       const workCards = Array.from(document.querySelectorAll('.work-card'));
       let activeProjectCategory = 'all';
@@ -360,7 +374,7 @@ const contactMessages = JSON.stringify({
           activeCards = Array.from(panel.querySelectorAll('[data-page-item], .module-card'));
         }
 
-        const pageSize = panelId === 'certifications' ? 9 : PAGE_SIZE;
+        const pageSize = getPageSize(panelId);
         const total = activeCards.length;
         const totalPages = Math.max(1, Math.ceil(total / pageSize));
         const currentPage = Math.min(Math.max(1, pageState[panelId] || 1), totalPages);
@@ -463,6 +477,9 @@ const contactMessages = JSON.stringify({
 
       renderAllPaginations = () => {
         Object.keys(pageState).forEach((id) => renderPagination(id, false));
+      mobilePaginationQuery.addEventListener('change', () => {
+        Object.keys(pageState).forEach((id) => renderPagination(id, false));
+      });
       };
 
       filterButtons.forEach((btn) => {
@@ -961,6 +978,15 @@ const contactMessages = JSON.stringify({
           }
         });
       });
+
+      const summaryWrap = document.getElementById('hero-summary-wrap');
+      const summaryToggle = summaryWrap?.querySelector('.summary-toggle');
+      if (summaryWrap && summaryToggle) {
+        summaryToggle.addEventListener('click', () => {
+          const isOpen = summaryWrap.classList.toggle('is-open');
+          summaryToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
 
       const scrollWrap = document.getElementById('hero-scroll-wrap');
       const scrollBtn = scrollWrap?.querySelector('.hero-scroll-btn');

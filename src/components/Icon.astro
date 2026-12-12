@@ -12,6 +12,7 @@ import {
   Code2,
   Cpu,
   Database,
+  FileText,
   FolderGit2,
   Globe,
   GraduationCap,
@@ -66,7 +67,8 @@ interface Props {
     | 'trophy'
     | 'message'
     | 'send'
-    | 'alert';
+    | 'alert'
+    | 'file-text';
   size?: number;
   class?: string;
 }
@@ -101,6 +103,7 @@ const lucideMap: Record<string, string> = {
   message: MessageSquare,
   send: Send,
   alert: CircleAlert,
+  'file-text': FileText,
 };
 
 function formatLucideSvg(raw: string, px: number, extraClass: string) {
