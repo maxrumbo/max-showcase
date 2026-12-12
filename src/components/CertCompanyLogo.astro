@@ -17,7 +17,7 @@ const ibmPatternId = `ibm-stripes-${ibmUid}`;
 const ibmMaskId = `ibm-mask-${ibmUid}`;
 ---
 
-<div class="cert-logo-canvas" aria-hidden="true">
+<div class={`cert-logo-canvas cert-logo-canvas--${brand}`} aria-hidden="true">
   <div class="cert-logo-stage">
     {
       brand === 'aws' && (
