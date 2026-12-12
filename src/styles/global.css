@@ -362,19 +362,29 @@ button {
 .hero-scroll-wrap {
   width: 100%;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   padding-bottom: 0.125rem;
   transition:
-    opacity var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out),
-    visibility var(--duration-fast) var(--ease-out);
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out),
+    visibility 0s linear 0s;
 }
 
 .hero-scroll-wrap.is-dismissed {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(6px);
+  transform: translateY(10px);
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out),
+    visibility 0s linear 420ms;
+}
+
+@media (min-width: 48rem) {
+  .hero-scroll-wrap {
+    justify-content: flex-end;
+  }
 }
 
 .hero-scroll-btn {
@@ -394,10 +404,16 @@ button {
   align-items: center;
   gap: 0.05em;
   font-family: var(--font-body);
-  font-size: 1.1875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.09em;
+}
+
+@media (min-width: 48rem) {
+  .hero-scroll-wordmark {
+    font-size: 1.1875rem;
+  }
 }
 
 .hero-scroll-glyph {
@@ -544,12 +560,20 @@ button {
 }
 
 .identity-summary {
-  font-size: 0.96875rem;
-  line-height: 1.65;
+  font-size: clamp(0.66rem, 2.7vw, 0.8125rem);
+  line-height: 1.42;
   color: var(--text-secondary);
-  text-align: justify;
+  text-align: center;
   max-width: 60ch;
   margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .identity-summary {
+    font-size: 0.96875rem;
+    line-height: 1.65;
+    text-align: justify;
+  }
 }
 
 .identity-sub {
@@ -2238,7 +2262,7 @@ dialog.case-dialog[open]::backdrop {
   animation: ui-fade-up 850ms var(--ease-out) 620ms both;
 }
 
-.hero-scroll-wrap {
+.hero-scroll-btn {
   animation: ui-fade-up 850ms var(--ease-out) 760ms both;
 }
 
