@@ -968,10 +968,38 @@ const contactMessages = JSON.stringify({
         return true;
       };
 
+      const contactSection = document.getElementById('contact');
+      const contactCover = document.getElementById('contact-cover');
+      const contactCollapseBtn = document.getElementById('contact-collapse-btn');
+
+      const openContactDrawer = () => {
+        if (!contactSection || contactSection.classList.contains('is-open')) return;
+        contactSection.classList.add('is-open');
+        contactCover?.setAttribute('aria-expanded', 'true');
+      };
+
+      const closeContactDrawer = () => {
+        if (!contactSection) return;
+        contactSection.classList.remove('is-open');
+        contactCover?.setAttribute('aria-expanded', 'false');
+      };
+
+      contactCover?.addEventListener('click', openContactDrawer);
+      contactCover?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openContactDrawer();
+        }
+      });
+      contactCollapseBtn?.addEventListener('click', closeContactDrawer);
+
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', (e) => {
           const href = anchor.getAttribute('href');
           if (!href || href === '#') return;
+          if (href === '#contact') {
+            openContactDrawer();
+          }
           if (smoothScrollToTarget(href, 850)) {
             e.preventDefault();
             window.history.replaceState(null, '', href === '#top' ? window.location.pathname + window.location.search : href);

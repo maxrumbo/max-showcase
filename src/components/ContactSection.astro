@@ -4,25 +4,82 @@ import { SITE_META, UI_COPY } from '../data/portfolio';
 ---
 
 <section class="contact-section" id="contact" aria-labelledby="contact-heading">
-  <div class="contact-box">
-    <div class="contact-header">
-      <h2
-        id="contact-heading"
-        class="contact-title"
-        data-en={UI_COPY.contact.heading.en}
-        data-id={UI_COPY.contact.heading.id}
+  <div class="contact-stage">
+    <div
+      class="contact-cover"
+      id="contact-cover"
+      role="button"
+      tabindex="0"
+      aria-expanded="false"
+      aria-controls="contact-box"
+      data-aria-en="Open contact form"
+      data-aria-id="Buka formulir kontak"
+      aria-label="Open contact form"
+    >
+      <svg
+        class="envelope-body"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
       >
-        {UI_COPY.contact.heading.en}
-      </h2>
+        <polygon class="envelope-side" points="0,0 50,52 0,100" />
+        <polygon class="envelope-side" points="100,0 50,52 100,100" />
+        <polygon class="envelope-bottom" points="0,100 42,48 58,48 100,100" />
+      </svg>
 
-      <p
-        class="contact-sub"
-        data-en={UI_COPY.contact.subtitle.en}
-        data-id={UI_COPY.contact.subtitle.id}
-      >
-        {UI_COPY.contact.subtitle.en}
-      </p>
+      <div class="envelope-flap" aria-hidden="true">
+        <svg viewBox="0 0 100 56" preserveAspectRatio="none">
+          <polygon class="envelope-flap-shape" points="0,0 50,54 100,0" />
+        </svg>
+      </div>
+
+      <div class="contact-cover-inner">
+        <h2
+          class="contact-cover-title"
+          data-en="Let’s build together."
+          data-id="Mari bangun bersama."
+        >
+          Let’s build together.
+        </h2>
+
+        <span class="contact-cover-icon-btn" aria-hidden="true">
+          <Icon name="send" size={18} />
+        </span>
+      </div>
     </div>
+
+    <div class="contact-box" id="contact-box">
+      <div class="contact-header">
+        <div class="contact-header-row">
+          <h2
+            id="contact-heading"
+            class="contact-title"
+            data-en={UI_COPY.contact.heading.en}
+            data-id={UI_COPY.contact.heading.id}
+          >
+            {UI_COPY.contact.heading.en}
+          </h2>
+
+          <button
+            type="button"
+            class="icon-btn contact-collapse-btn"
+            id="contact-collapse-btn"
+            data-aria-en="Collapse contact form"
+            data-aria-id="Tutup formulir kontak"
+            aria-label="Collapse contact form"
+          >
+            <Icon name="close" size={16} />
+          </button>
+        </div>
+
+        <p
+          class="contact-sub"
+          data-en={UI_COPY.contact.subtitle.en}
+          data-id={UI_COPY.contact.subtitle.id}
+        >
+          {UI_COPY.contact.subtitle.en}
+        </p>
+      </div>
 
     <form
       id="contact-form"
@@ -223,8 +280,10 @@ import { SITE_META, UI_COPY } from '../data/portfolio';
         </div>
       </div>
     </form>
+    </div>
+  </div>
 
-    <div class="contact-divider contact-bottom">
+  <div class="contact-divider contact-bottom">
       <p
         class="contact-meta tabular"
         data-en={UI_COPY.contact.copyright.en}
@@ -277,5 +336,4 @@ import { SITE_META, UI_COPY } from '../data/portfolio';
         </a>
       </div>
     </div>
-  </div>
 </section>
